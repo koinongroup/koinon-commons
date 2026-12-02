@@ -1,6 +1,7 @@
+use ankurah::Component;
 use std::fmt;
 
-use ankurah::{envelope::EnvelopeComponent, Model};
+use ankurah_commons::envelope::EnvelopeComponent;
 
 /// A person's sign-in, as a station hands it to a registry so that the registry keeps that person
 /// signed in on the connection for a `DoRegister`, until the connection closes: the ID token the
@@ -26,22 +27,17 @@ use ankurah::{envelope::EnvelopeComponent, Model};
 // OPEN: whether a person's sign-in, one node signing a person in to another, belongs beside the
 // nodes' `NodeLink` rather than in `registry`, whose name every label here holds for good. Lean:
 // `registry`, since only a registry takes a sign-in.
-#[derive(Model, EnvelopeComponent, Clone, PartialEq)]
-#[model(label = "registry.id_token_sign_in")]
-#[model(id = "ck1lQOJsZpHeEfj55BrumcImCMNzi03jUCbrBJ6LaZo")]
-#[model(no_ffi)]
+#[derive(Component, EnvelopeComponent, Clone, PartialEq)]
+#[component(mint = "id_token_sign_in.evpack")]
+#[component(no_ffi)]
 #[envelope(must_understand)]
 pub struct IdTokenSignIn {
     /// The ID token, as the provider's token endpoint gave it.
     #[active_type(LWW)]
-    #[property(id = "vUwIVj80PS3IjUEJL6OfqPomjzwruL5w9OGsTXZwVYs")]
-    #[envelope(number = 0)]
     pub id_token: String,
     /// The seed the nonce of the station's authorization request was made from. The station draws
     /// one for each sign-in and hands it to the registry alone.
     #[active_type(LWW)]
-    #[property(id = "FpArjlvlXMTyVFAylAONByjR4ohZUkbrkesFvZR5IlI")]
-    #[envelope(number = 1)]
     pub nonce_seed: String,
 }
 

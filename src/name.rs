@@ -1,12 +1,12 @@
 //! The names people give what they make, by which others tell it from the rest in a list: a
-//! scope, the party of a permission slip, an application, or a computer paired with a station.
+//! scope, the party of a grant, an application, or a computer paired with a station.
 
 use std::fmt;
 
 use ankurah::{property::PropertyError, value::Value, Property};
 
 /// A name a person gives something, such as "Acme" for a scope or "Warehouse label PC" for the
-/// party of a slip: text with at least one character that is not white space, kept as it was
+/// recipient of a grant: text with at least one character that is not white space, kept as it was
 /// given, so that a list never shows an entry with nothing to tell it by. Stored and carried as
 /// its text; a text with nothing to show does not read.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]

@@ -1,4 +1,5 @@
-use ankurah::{envelope::EnvelopeComponent, Model};
+use ankurah::Component;
+use ankurah_commons::envelope::EnvelopeComponent;
 use serde::{Deserialize, Serialize};
 
 use crate::public_key::PublicKey;
@@ -9,21 +10,16 @@ use crate::public_key::PublicKey;
 ///
 /// The station makes this record once and is the only one to change it. Its retirement is
 /// the Ankurah Commons' `Closed`, on the same entity.
-#[derive(Model, EnvelopeComponent, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[model(label = "devices.station")]
-#[model(id = "x7iVWAhMXd77hZaS-CRE598fanpmtDia7M_pQI-fKpU")]
-#[model(no_ffi)]
+#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[component(mint = "station.evpack")]
+#[component(no_ffi)]
 pub struct Station {
     /// The key of the station's iroh endpoint, which each of its connections proves, so that a
     /// server recognises the station by it. It never changes: a node set up anew, under a new
     /// key, is another station.
     #[active_type(LWW)]
-    #[property(id = "YEir7jUuQgbsYGJQY1cXRWdIFJMf3rgvtaotfuuraoE")]
-    #[envelope(number = 0)]
     pub public_key: PublicKey,
     /// What a person called it, such as "Pack bench 3".
     #[active_type(LWW)]
-    #[property(id = "sIfYWZ7pLs7btNnecBf5brIZ0y_hkp1sWTaOWDcmXbU")]
-    #[envelope(number = 1)]
     pub name: String,
 }

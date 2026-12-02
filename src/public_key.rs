@@ -1,14 +1,15 @@
 //! Public keys, by which components name stations, parties and applications: a station by its own
-//! record, where an authority is honoured, whom a permission slip is for, and which application a
+//! record, where an authority is honoured, whom a grant is for, and which application a
 //! request is for; and by which a reader asks whether an application's key signed an envelope.
 
 use std::fmt;
 
-use ankurah::{envelope::Identity, property::PropertyError, value::Value, Property};
+use ankurah::{property::PropertyError, value::Value, Property};
+use ankurah_commons::envelope::Identity;
 use ed25519_dalek::VerifyingKey;
 use serde::{Deserialize, Serialize};
 
-use crate::stored_forms::{distinct_list, from_lower_hex, lower_hex, ListedText};
+use crate::stored_forms::{from_lower_hex, lower_hex};
 
 /// The public half of an Ed25519 key pair: a station's or a party's, the key of its iroh
 /// endpoint, which its connection proves; or an application's, whose secret half signs for it.
@@ -107,25 +108,6 @@ impl From<PublicKey> for String {
     }
 }
 
-impl ListedText for PublicKey {
-    fn listed_text(&self) -> String {
-        self.text()
-    }
-
-    fn from_listed_text(text: &str) -> Result<Self, String> {
-        PublicKey::from_text(text).map_err(|refused| refused.to_string())
-    }
-}
-
-distinct_list! {
-    /// Public keys, at least one and none twice, in the order given, such as the stations at
-    /// which an authority is honoured. Stored as a JSON array of the keys' texts.
-    pub struct PublicKeys(Vec<PublicKey>), each a "key", given by keys;
-
-    /// Why a list of keys is no [`PublicKeys`].
-    pub enum NotPublicKeys;
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -166,26 +148,6 @@ mod tests {
         assert_eq!(serde_json::from_value::<PublicKey>(serde_json::json!(key.text())).unwrap(), key);
         for refused in [serde_json::json!(key.text().to_uppercase()), serde_json::json!("station key"), serde_json::json!(7)] {
             assert!(serde_json::from_value::<PublicKey>(refused.clone()).is_err(), "{refused}");
-        }
-    }
-
-    #[test]
-    fn a_list_of_keys_is_stored_as_a_json_array_of_their_texts_in_its_order() {
-        let keys = PublicKeys::new(vec![key(2), key(1)]).unwrap();
-        let stored = keys.into_value().unwrap();
-        assert_eq!(stored, Some(Value::Json(serde_json::json!([key(2).text(), key(1).text()]))));
-        assert_eq!(PublicKeys::from_value(stored).unwrap(), keys);
-        assert!(keys.contains(&key(1)) && !keys.contains(&key(3)));
-    }
-
-    #[test]
-    fn a_list_that_is_empty_names_a_key_twice_or_holds_no_key_does_not_read() {
-        assert_eq!(PublicKeys::new(Vec::new()), Err(NotPublicKeys::Empty));
-        assert_eq!(PublicKeys::new(vec![key(1), key(2), key(1)]), Err(NotPublicKeys::Twice(key(1))));
-        assert_eq!(NotPublicKeys::Twice(key(1)).to_string(), format!("the key {} is listed twice", key(1).text()));
-        for refused in [serde_json::json!([]), serde_json::json!([key(1).text(), key(1).text()]), serde_json::json!(["station"])] {
-            let read = PublicKeys::from_value(Some(Value::Json(refused.clone())));
-            assert!(matches!(read, Err(PropertyError::InvalidValue { .. })), "{refused}: {read:?}");
         }
     }
 }

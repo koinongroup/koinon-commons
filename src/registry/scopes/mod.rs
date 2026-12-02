@@ -1,17 +1,13 @@
-//! A registry's scopes, where its records belong and its stations serve: the scopes themselves,
-//! the placement of a record in one, a station's assignment to one, and what the sign-in's answer
-//! and a registration say of where a station may be registered.
+//! Scope choices and the device host a registration serves.
+//! Scope definitions, membership and nesting use the Ankurah Commons.
 
 mod first_scope;
-mod placement;
 mod registrable;
-mod scope;
-mod scope_assignment;
 mod scope_choices;
+mod station_assignment;
 
+pub use ankurah_commons::scopes::{Scope, ScopeMember};
 pub use first_scope::*;
-pub use placement::*;
 pub use registrable::*;
-pub use scope::*;
-pub use scope_assignment::*;
 pub use scope_choices::*;
+pub use station_assignment::*;

@@ -1,0 +1,27 @@
+[j-pTQVfW52cvCZwfoXmLu3LMHR0FacBhM4bY2p5I_H0]
+nonce: xyNPXv42B4ILvFBDbvTYBpvmyQ8RiQspVOpx18Kn5UE, timestamp: 2026-12-02T09:56:13.268Z
+lww: {
+    label: "org.koinon.commons.registry.station_assignment"
+    name: "StationAssignment"
+}
+member: system:model
+
+[tmfcAs6_4i5e45JoEWIxP021l5Nzs4WzOjjUb0FI5bs]
+nonce: GxQAbyR433ALkjUfMl3QHyzJioMGlkeYCQbi_HT_2C4, timestamp: 2026-12-02T09:56:13.268Z
+lww: {
+    name: "station"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.koinon.commons.registry.station_assignment
+    target_model: none
+}
+member: system:property
+
+[nPskOkhunMwX2NgSDzDbCLCW3ejmBDlFiSdGFzajNNw]
+nonce: If4YHidWKHkxY3jfIe2jOCRzJ6zImdfCF1bKLcwxHJE, timestamp: 2026-12-02T09:56:13.268Z
+lww: {
+    model: $org.koinon.commons.registry.station_assignment
+    property: $station
+    optional: false
+}
+member: system:model-property

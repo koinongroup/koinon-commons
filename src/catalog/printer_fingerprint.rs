@@ -1,44 +1,25 @@
-use ankurah::{envelope::EnvelopeComponent, Model};
+use ankurah::Component;
+use ankurah_commons::envelope::EnvelopeComponent;
 use serde::{Deserialize, Serialize};
 
 use crate::mime_type::MimeTypes;
 
-/// How a registry recognises a kind of printer, and what it knows of it: that a printer whose
-/// driver is named like this takes documents of these formats as it stands, sent to it
-/// untouched: the formats it prints with no setting changed, or the one its driver's name states.
-/// A printer does not reliably say which formats it takes, and the print system does not ask it,
-/// so a registry reads a printer's `driver` against these records: the test print is written in
-/// the first of its formats, and a caller is told them all. A printer whose driver no record names
-/// takes no format of its own that anyone knows of, and its test print is a PDF when its document
-/// formats list `application/pdf`.
+/// A descriptive hint associating a driver name with printer document formats.
+/// A match is not authoritative device capability information: the station uses its
+/// local printer and print-system facts to decide how to submit a document.
 ///
-/// A printer's own language has no registered MIME type, so each is named as an unregistered
-/// type, `application/x-` followed by the language's name in lower case: `application/x-zpl2`
-/// for ZPL II, the ZPL that current printers speak, and `application/x-epl2`. A language with
-/// two forms that differ is named by the form, since the type says which bytes to write.
-///
-/// The records stand in an order, the first whose text the driver's name contains deciding, as
-/// [`names_driver`] compares them: on a registry, the order of the Ankurah Commons'
-/// `FractionalPosition`, on the same entity, and in a `Catalog`, the order of its rows. So a record
-/// for a model's longer name stands before one for its shorter name, which the longer contains, as
-/// "LP 2844-Z" contains "LP 2844".
-///
-/// Who added it is the Ankurah Commons' `Created`, and its withdrawal `Closed`, on the same
-/// entity. A record the registry started with was added by no one and carries no `Created`.
-#[derive(Model, EnvelopeComponent, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[model(label = "catalog.printer_fingerprint")]
-#[model(id = "HER0P_9s7PPq1hpuHBxuqG1HZuvxqoEn56XdVpv9lu0")]
-#[model(no_ffi)]
+/// Fingerprints are ordered; the first matching `names_driver` rule wins. They may be
+/// offered in a catalog for display or test-page selection, but printing never requires
+/// a remote catalog lookup. `Created` and `Closed` record their lifecycle.
+#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[component(mint = "printer_fingerprint.evpack")]
+#[component(no_ffi)]
 pub struct PrinterFingerprint {
     /// What the driver's name contains, such as "LP 2844" or "ZPL".
     #[active_type(LWW)]
-    #[property(id = "DvWs3dTp3d55NySSJQcnYF0odq--KY_i-h6Tv44f6a0")]
-    #[envelope(number = 0)]
     pub driver: String,
     /// The formats, as MIME types, in the order a registry prefers them.
     #[active_type(LWW)]
-    #[property(id = "GSn2A9b_IVN5BHjydBW9B8Sgkx0N-Nd2S6-7sje0cFg")]
-    #[envelope(number = 1)]
     pub document_formats: MimeTypes,
 }
 

@@ -1,0 +1,27 @@
+[llwXg0SubmPbaB3W1oOPFCYVnFkQ4X6NSgVRuOka6aU]
+nonce: 8Nx5nSjCvhslq1sNXYde0jEt07AVsSMFbSbYTm1ty74, timestamp: 2026-12-02T09:56:13.268Z
+lww: {
+    label: "org.koinon.commons.authority.for_application"
+    name: "ForApplication"
+}
+member: system:model
+
+[QpOPUm7KIw8jBEz_Zd4P0Wrzttkh9vgummlGO9R1AmI]
+nonce: ui288Hh2ZnF3pqtB8K7VjU9XWUO7SZyhwXnuYzkVs-c, timestamp: 2026-12-02T09:56:13.268Z
+lww: {
+    name: "application"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.koinon.commons.authority.for_application
+    target_model: none
+}
+member: system:property
+
+[_cjSXtVhIZqWCsqv2Soin8d4kGNlXL_vxffGDUdiEsc]
+nonce: 5vKCHDhFGMveUTFCJyJCuxCP0_cH0n-WJdWrYLwBcts, timestamp: 2026-12-02T09:56:13.268Z
+lww: {
+    model: $org.koinon.commons.authority.for_application
+    property: $application
+    optional: false
+}
+member: system:model-property

@@ -3,7 +3,6 @@
 //! request, what a printer is and is loaded with, and what a scale is and reads.
 
 mod device;
-mod device_ids;
 mod device_listing;
 mod printers;
 mod scales;
@@ -12,7 +11,6 @@ mod station;
 pub mod operations;
 
 pub use device::*;
-pub use device_ids::*;
 pub use device_listing::*;
 pub use printers::*;
 pub use scales::*;

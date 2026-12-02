@@ -5,18 +5,19 @@ enum_stored_by_name! {
     /// that a query reads `state = 'accepted'`. A name this build does not know does not read: a state
     /// added later comes in a component of its own, which a receiver must understand, so that no
     /// receiver reads it as a state it knows.
+    #[derive(serde::Serialize, serde::Deserialize)]
+    #[serde(rename_all = "snake_case")]
     pub enum AttemptState {
         /// Recorded, with no outcome yet: the job may be with the device. A job is recorded so before
-        /// anything is handed over, and a station that starts and finds a job in this state does not
-        /// send it again: it marks the attempt failed as `interrupted`, because nobody knows whether
-        /// the job printed.
+        /// anything is handed over. After a restart, the station reconciles the recorded submission
+        /// with the system spooler; an uncertain outcome must not cause an automatic resend.
         Accepted = "accepted",
         /// Handed to the device, or to the system software in front of it. A registry's record says so
         /// once the station has reported it, not when the registry passes the job on. A repeat of the
         /// request is answered with this outcome and prints nothing.
         Sent = "sent",
-        /// The latest attempt failed. Sending the job again under its id tries once more, and prints
-        /// again whatever the failed attempt had already put on paper.
+        /// The latest attempt failed. This state alone does not authorize another attempt: the
+        /// station must establish that the failure is safe to retry without duplicate output.
         Failed = "failed",
     }
 }
@@ -35,6 +36,16 @@ mod tests {
             assert_eq!(AttemptState::from_value(state.into_value().unwrap()).unwrap(), state);
             assert_eq!(state.to_string(), state.name());
         }
+    }
+
+    #[test]
+    fn json_preserves_the_journal_state_names() {
+        for &state in AttemptState::ALL {
+            let json = serde_json::to_string(&state).unwrap();
+            assert_eq!(json, format!("\"{}\"", state.name()));
+            assert_eq!(serde_json::from_str::<AttemptState>(&json).unwrap(), state);
+        }
+        assert!(serde_json::from_str::<AttemptState>("\"printed\"").is_err());
     }
 
     #[test]

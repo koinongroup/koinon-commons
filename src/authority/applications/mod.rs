@@ -1,8 +1,4 @@
-//! The applications a station shares its devices with, each named by its key, and the two ways a
-//! station comes to share them: through a registry that hosts the application, as the
-//! application's key endorses, at the host name where its people log in; or by a computer's claim
-//! of an invitation the station's person made, which makes the computer's own key an application
-//! that no registry keeps.
+//! How records name applications, and how a computer claims a pairing invitation.
 
 mod for_application;
 mod host_name;

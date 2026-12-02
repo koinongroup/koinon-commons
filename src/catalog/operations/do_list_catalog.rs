@@ -1,4 +1,5 @@
-use ankurah::{envelope::EnvelopeComponent, Model};
+use ankurah::Component;
+use ankurah_commons::envelope::EnvelopeComponent;
 
 /// Asks a registry what it knows of printers and their stock, so that a person can pick what a
 /// printer is loaded with and a station can tell which formats a printer takes. Beside `Request`,
@@ -6,9 +7,8 @@ use ankurah::{envelope::EnvelopeComponent, Model};
 ///
 /// A receiver must understand it, so that one that does not know it refuses the request, naming
 /// it.
-#[derive(Model, EnvelopeComponent, Debug, Clone, PartialEq)]
-#[model(label = "catalog.do_list_catalog")]
-#[model(id = "gKrP-icPbro4dd0-EBlm3asf5eUOiM9MUQeM0ARCWcY")]
-#[model(no_ffi)]
+#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq)]
+#[component(mint = "do_list_catalog.evpack")]
+#[component(no_ffi)]
 #[envelope(must_understand)]
 pub struct DoListCatalog {}
