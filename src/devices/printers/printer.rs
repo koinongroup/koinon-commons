@@ -1,12 +1,11 @@
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 use serde::{Deserialize, Serialize};
 
 use crate::mime_type::MimeTypes;
 
 /// That the device on this entity prints, as the computer's print system describes it.
 /// What it is loaded with is `Media`, on the same entity.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[component(mint = "printer.evpack")]
 #[component(no_ffi)]
 pub struct Printer {

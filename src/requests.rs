@@ -1,10 +1,18 @@
 //! Select one operation before reading the request's components or checking authority.
 
-use ankurah::EntityId;
-use ankurah_commons::{
-    envelope::{Envelope, EnvelopeComponent, ReadError},
-    requests::Request,
+use ankurah::{
+    stream::{Error as ReadError, ReadAccess, ReadEntity, StreamEntity},
+    BaseComponent, EntityId,
 };
+use ankurah_commons::requests::Request;
+
+/// A resident entity in a fully received message.
+pub type Entry = StreamEntity<ReadAccess<'static>>;
+
+/// The wire identity of a minted operation, also used in grants.
+pub fn component_id<C: BaseComponent>() -> EntityId {
+    C::descriptor().explicit_id.expect("Pylon operations have a mint")
+}
 
 use crate::{
     authority::InvitationClaim,
@@ -22,21 +30,24 @@ use crate::{
 /// unknown mandatory components are reported by ID so the receiver can explain its refusal.
 /// The receiver must then read the selected operation's tuple strictly and validate its grant;
 /// selecting an operation alone does not accept other components or authorize the request.
-pub fn request_operation(request: &Envelope) -> Result<EntityId, RequestShapeError> {
+pub fn request_operation(request: &Entry) -> Result<EntityId, RequestShapeError> {
     let operations = [
-        (request.has::<DoPrint>(), DoPrint::id()),
-        (request.has::<DoWeigh>(), DoWeigh::id()),
-        (request.has::<DoListDevices>(), DoListDevices::id()),
-        (request.has::<InvitationClaim>(), InvitationClaim::id()),
-        (request.has::<IdTokenSignIn>(), IdTokenSignIn::id()),
-        (request.has::<DoRegister>(), DoRegister::id()),
-        (request.has::<DoListRegistrations>(), DoListRegistrations::id()),
-        (request.has::<DoListCatalog>(), DoListCatalog::id()),
+        (request.has::<DoPrint>()?, component_id::<DoPrint>()),
+        (request.has::<DoWeigh>()?, component_id::<DoWeigh>()),
+        (request.has::<DoListDevices>()?, component_id::<DoListDevices>()),
+        (request.has::<InvitationClaim>()?, component_id::<InvitationClaim>()),
+        (request.has::<IdTokenSignIn>()?, component_id::<IdTokenSignIn>()),
+        (request.has::<DoRegister>()?, component_id::<DoRegister>()),
+        (request.has::<DoListRegistrations>()?, component_id::<DoListRegistrations>()),
+        (request.has::<DoListCatalog>()?, component_id::<DoListCatalog>()),
     ];
     let mut present = operations.into_iter().filter_map(|(present, id)| present.then_some(id));
     let Some(operation) = present.next() else {
-        let (_, components) = request.get_and_not_understood::<Option<Request>>()?;
-        return Err(if components.is_empty() { RequestShapeError::NoOperation } else { RequestShapeError::NotUnderstood { components } });
+        return Err(match request.with_entity(|entry| entry.require_understood::<(Request,)>()) {
+            Err(ReadError::NotUnderstood(components)) => RequestShapeError::NotUnderstood { components },
+            Err(error) => error.into(),
+            Ok(()) => RequestShapeError::NoOperation,
+        });
     };
     if present.next().is_some() {
         return Err(RequestShapeError::MultipleOperations);

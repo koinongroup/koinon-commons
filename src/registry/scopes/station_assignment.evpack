@@ -1,4 +1,4 @@
-[j-pTQVfW52cvCZwfoXmLu3LMHR0FacBhM4bY2p5I_H0]
+[YKMZOVfgUXydo7qyh_MLCIAmGQ-GX-_AJ_b1msyXqi0]
 nonce: xyNPXv42B4ILvFBDbvTYBpvmyQ8RiQspVOpx18Kn5UE, timestamp: 2026-12-02T09:56:13.268Z
 lww: {
     label: "org.koinon.commons.registry.station_assignment"
@@ -6,7 +6,7 @@ lww: {
 }
 member: system:model
 
-[tmfcAs6_4i5e45JoEWIxP021l5Nzs4WzOjjUb0FI5bs]
+[U_BmT9gGPtcqJlF8t7a6EUT1CNIr75Jm5CbP2hJgwzI]
 nonce: GxQAbyR433ALkjUfMl3QHyzJioMGlkeYCQbi_HT_2C4, timestamp: 2026-12-02T09:56:13.268Z
 lww: {
     name: "station"
@@ -17,7 +17,7 @@ lww: {
 }
 member: system:property
 
-[nPskOkhunMwX2NgSDzDbCLCW3ejmBDlFiSdGFzajNNw]
+[gXsNyPlc0nii1_edw1rzBUh2AmiJYATPIGKgGxQbJvc]
 nonce: If4YHidWKHkxY3jfIe2jOCRzJ6zImdfCF1bKLcwxHJE, timestamp: 2026-12-02T09:56:13.268Z
 lww: {
     model: $org.koinon.commons.registry.station_assignment

@@ -1,20 +1,12 @@
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 
-/// Asks a station to print a document on one of its printers. Beside `Request`, it requires
-/// `ForDevice`, the printer, and `PrintJob`, what to print, whose `document` names the document
-/// that follows the envelope on the stream, as the message's attachment; it takes `JobLabel`,
-/// which the station lists the job by. It requires an authority, as `authority` sets out: the
-/// request signed whole by its application, or a validated delegated grant.
+/// A signed request to print. The entry point carries the request, device
+/// reference, job and authorization components. The document follows the
+/// signed stream as an attachment. Its length and hash are part of the job.
 ///
-/// The station checks the print's authority twice. It checks it on the envelope, before it reads
-/// any of the attachment, so that a sender it does not trust costs it one envelope and nothing
-/// more; it then reads exactly the length `PrintJob::document` gives, hashing the bytes as they
-/// arrive, and refuses as `bad_request` an attachment of another length, one that ends early, or
-/// one whose hash is another. It checks the authority again once the document has arrived, before
-/// the job reaches the printer: a print whose application its person removed, or whose party they
-/// blocked, while its document was arriving is refused then as `not_authorized`, and nothing is
-/// printed.
+/// The station checks authority before reading the document and again before
+/// printing. It rejects a length or digest mismatch as `bad_request`. A grant
+/// withdrawn during transfer results in `not_authorized`.
 ///
 /// It is answered with `Response` and the job's `JobAttempt`, with a `JobFailure` beside them when
 /// the attempt failed. The station records the job before it hands it to the printer. A repeat of
@@ -28,8 +20,8 @@ use ankurah_commons::envelope::EnvelopeComponent;
 ///
 /// A receiver must understand it, so that one that does not know it refuses the request, naming
 /// it.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq)]
+#[derive(Component, Debug, Clone, PartialEq)]
 #[component(mint = "do_print.evpack")]
 #[component(no_ffi)]
-#[envelope(must_understand)]
+#[component(must_understand)]
 pub struct DoPrint {}

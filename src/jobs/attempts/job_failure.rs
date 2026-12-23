@@ -1,10 +1,9 @@
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 
 /// How a job's latest attempt failed: beside a `JobAttempt` whose state is failed, and beside no
 /// other. A failed attempt is no refusal: the station took the job, and the failure is the
 /// outcome of its attempt.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq)]
+#[derive(Component, Debug, Clone, PartialEq)]
 #[component(mint = "job_failure.evpack")]
 #[component(no_ffi)]
 pub struct JobFailure {

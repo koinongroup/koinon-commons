@@ -1,7 +1,6 @@
 use super::Station;
 use ankurah::property::Ref;
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 use serde::{Deserialize, Serialize};
 
 /// One printer or scale that a station offers. What kind it is follows from the other
@@ -10,7 +9,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// Whether the device is ready at this moment is not recorded: the station reports that
 /// over its connection.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[component(mint = "device.evpack")]
 #[component(no_ffi)]
 pub struct Device {

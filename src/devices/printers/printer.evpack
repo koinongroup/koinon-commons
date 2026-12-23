@@ -1,8 +1,8 @@
-[tdb_BWOhavVLjE6j3fg5AxGEvVYxVpy7vSx3IdvCxzE]
+[00nusDfvh5TWa1pfIA1ikcvCiiyiti6aXD_eJif6PQQ]
 nonce: qe0a82ft8c4GmGfQxaiJebvaielk4jknnUAHbNlZ6Ak, timestamp: 2026-11-20T06:51:23.427Z
 lww: { label: "devices.printer", name: "Printer" }, member: system:model
 
-[VNc_b0EhyMd-LXZQbmvgYe9j1WUG6SS3qvdd2vknhvc]
+[wlYS1iO0BLZBDmbIBu6R1di0hhkVL_PRIZEhDP_rzj8]
 nonce: MnlGup6ljXs8LqsF1IJ-tXbgfKDez1w9fPPfdPkhJ7k, timestamp: 2026-11-20T06:51:23.427Z
 lww: {
     name: "driver"
@@ -13,7 +13,7 @@ lww: {
 }
 member: system:property
 
-[lgxnZEIVWEAZifq9V9zub8KqF9Ask7psdxhv1dbtjJ8]
+[RhCkGhTLPMv_SNXMVbKZ3qTa6tm4OhWHdpNsbUwQ4JU]
 nonce: WlylHTNrEPKSRD0CJqG3sKeb7VWCpe-MTllBIRbf4tk, timestamp: 2026-11-20T06:51:23.427Z
 lww: {
     model: $devices.printer
@@ -22,7 +22,7 @@ lww: {
 }
 member: system:model-property
 
-[tUouhhdXl2SBfr3rG1wh6cm55yFPq38CvEBta6hyImY]
+[ZMqz8OEFY_g-B6S5o5ISZpD8LDo-HBoNzA7oZY5GcE0]
 nonce: pg-pCiUnJqJsaR7OVaQtgRERe6tdl4hjOSrhhy-XueE, timestamp: 2026-11-20T07:44:38.017Z
 lww: {
     name: "document_formats"
@@ -33,7 +33,7 @@ lww: {
 }
 member: system:property
 
-[8llprqxfGH2Zu-XeekwRScfNM3ZyWPKO1rZlMkQJtiQ]
+[E_WVXJepJakXhyJJC52jKlEuAeH4B7FKHOuRh-MKrh8]
 nonce: HKvAHX8SM-3oJcuhFUjhaHR2PTfzKi1lGwhlwCxyvWc, timestamp: 2026-11-20T07:44:38.017Z
 lww: {
     model: $devices.printer

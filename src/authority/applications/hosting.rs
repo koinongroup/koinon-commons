@@ -1,6 +1,5 @@
 use ankurah::property::Ref;
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 
 use super::HostName;
 use crate::name::Name;
@@ -9,10 +8,10 @@ use ankurah_commons::identity::Principal;
 /// Discovery information for an application served by a registration server.
 /// The server is itself an application principal. Its key comes from its owned
 /// principal record; hosting information alone grants it no authority.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq)]
+#[derive(Component, Debug, Clone, PartialEq)]
 #[component(mint = "hosting.evpack")]
 #[component(no_ffi)]
-#[envelope(must_understand)]
+#[component(must_understand)]
 pub struct Hosting {
     /// The registration server's application principal.
     #[active_type(LWW)]

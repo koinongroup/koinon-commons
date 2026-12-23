@@ -1,8 +1,8 @@
-[ULVl4nlCm9s4wkRAosvq9iDNwy5ePclWoGHd_c60z-g]
+[xt5nncb2PeVLl76PUnJNVaipymexDbtI3cAplRlmBOI]
 nonce: aB9pworApEXxBqNk2-Lku_R33LPZt-r_Y-MXDT6dXWo, timestamp: 2026-11-20T06:51:23.426Z
 lww: { label: "devices.device", name: "Device" }, member: system:model
 
-[oonHtZVf7XkOnRruznuVrlnOlYVg0oRRgopPdDFYTEM]
+[zUpfxFIlQkDZigpvniyQs0vzeuQFR07njBDqi3bEX9A]
 nonce: vvIgBCz7Gl4qHxb_1AkmTBMJsyJvQNcRStt9qEzPRxo, timestamp: 2026-11-20T06:51:23.426Z
 lww: {
     name: "station"
@@ -13,7 +13,7 @@ lww: {
 }
 member: system:property
 
-[UWLLMf4Eia3RylwsIDja9E6Ksry9ufs5TLjLGd5jmQY]
+[4XWyxZinKvzU6Uo_zp6qucbNK2uU9_TDFXeS2WBwrBw]
 nonce: 11b7m-jW5SfvIzO-hggEcllhqPel58jxxHDfq7MvEFU, timestamp: 2026-11-20T06:51:23.426Z
 lww: {
     model: $devices.device
@@ -22,7 +22,7 @@ lww: {
 }
 member: system:model-property
 
-[F376lqdzGksKqfAKSi4N6yFvX5dyp1GRC1vyhpfSGXU]
+[MUYP9gfbVxO-NMLSSE7PAp596hqCpWihorg3hQLAwtI]
 nonce: 99nPBIZSOk5HSYqUI5BXrUoWsNuaOIvgvUZjun_ox5s, timestamp: 2026-11-20T06:51:23.426Z
 lww: {
     name: "system_name"
@@ -33,7 +33,7 @@ lww: {
 }
 member: system:property
 
-[kbt7HdcgR8PtlS0CwM2qUzKhPK6ynuRgEIF2oUIsF5A]
+[bHFgMHUvHd7_iNXjZDHfBIxtAouVA7es_ggsfzbhMME]
 nonce: Vkz0tXKqyemNzICfUtjQWmGmdhFlCvbIMry5uaoF5qw, timestamp: 2026-11-20T06:51:23.426Z
 lww: {
     model: $devices.device
@@ -42,7 +42,7 @@ lww: {
 }
 member: system:model-property
 
-[jkm85rInO7Xjr4OOVI9oYb2vgey49mlm7k3jFJFVVq8]
+[jp4tkerrGzxGv5T0mr-R-7cgt-vzJx5ZM8afAIdEB0g]
 nonce: 1DNiuNSR_xBIxdGYUxthIt5ES3YLdBOL3wLosAreo3o, timestamp: 2026-11-20T06:51:23.426Z
 lww: {
     name: "name"
@@ -53,7 +53,7 @@ lww: {
 }
 member: system:property
 
-[h8wFQxf18eX-9x8Rl8rC5lLWTtwtVB8tuv7-2o35PyI]
+[QCQhXsA9T3UjvQlRs_Uqac6qrd6U5kAALToZrSb257Q]
 nonce: 76AGmFw2-51KrVB6mNe-IUt5s6PVGqtBHObD1Y37Gag, timestamp: 2026-11-20T06:51:23.427Z
 lww: {
     model: $devices.device

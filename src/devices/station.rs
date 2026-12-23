@@ -1,5 +1,4 @@
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 use serde::{Deserialize, Serialize};
 
 use crate::public_key::PublicKey;
@@ -10,7 +9,7 @@ use crate::public_key::PublicKey;
 ///
 /// The station makes this record once and is the only one to change it. Its retirement is
 /// the Ankurah Commons' `Closed`, on the same entity.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[component(mint = "station.evpack")]
 #[component(no_ffi)]
 pub struct Station {

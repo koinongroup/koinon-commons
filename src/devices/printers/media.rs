@@ -1,5 +1,4 @@
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 use ankurah_commons::property::measure::Distance;
 use serde::{Deserialize, Serialize};
 
@@ -9,7 +8,7 @@ use serde::{Deserialize, Serialize};
 /// stock the registry offers, from which a person picks what a printer is loaded with. The pick
 /// is written whole on the printer's entity, name and size, and not as a reference to the
 /// catalog, so that it reads the same on every server the station is signed in to.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[component(mint = "media.evpack")]
 #[component(no_ffi)]
 pub struct Media {

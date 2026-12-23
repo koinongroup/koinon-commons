@@ -11,7 +11,8 @@ principal; its authority is recorded in shared `Grant` entities. Closing a grant
 ordinary Ankurah event, and a receiver checks its local authority before acting.
 
 A registration associates `ForApplication`, `Registration` and `StationAssignment` with
-the Ankurah Commons' `ScopeMember`. Scopes may belong to several other scopes through
+the Ankurah Commons' `ScopeMember`. A scope entity carries both `Scope` and `Title`.
+Scopes may belong to several other scopes through
 `subscope_of` edges; there is no fixed scope/sub-scope pair.
 
 ## Components and events
@@ -19,8 +20,8 @@ the Ankurah Commons' `ScopeMember`. Scopes may belong to several other scopes th
 Each component uses `#[derive(Component)]` and names the `.evpack` file beside its source:
 
 ```rust
-#[derive(Component, EnvelopeComponent)]
-#[component(mint = "for_device.evpack")]
+#[derive(Component, Debug, Clone, PartialEq)]
+#[component(mint = "for_device.evpack", no_ffi)]
 pub struct ForDevice {
     pub device: Ref<Device>,
 }
@@ -31,16 +32,24 @@ is no model inventory, crate-wide mint tool or seeding call. Mint a new componen
 explicitly with Ankurah's `evpack mint` command and keep its output in source control.
 Existing event identities are retained when only Rust paths or the file extension change.
 
-The envelope lives in `ankurah_commons::envelope`. Its component and property keys are
-full entity IDs. `EnvelopeComponent::id()` returns a component's minted identity; no
-permanent numeric property assignments are declared in source. Private temporary event
-synchronization belongs to the application, rather than either Commons.
+A Pylon message is a signed Ankurah Stream. Its entry point combines the
+request or response with the components for that operation. Stream and Core
+use the same entity IDs for components and properties. For example,
+`requests::component_id::<DoPrint>()` is also the operation ID in a grant.
 
-`Media` stores finite distances in **metres**; catalog and device-list readers require
-positive width and, for fixed stock, positive height. Its model and property IDs are
-new, distinct from the earlier `devices.media` definitions that stored millimetres.
-Applications migrating old stores must convert those values explicitly; old events must
-never be reinterpreted as metres.
+The response entry point names the kind of collection. Its records are
+entities in the same signed graph. A pairing response refers to the station
+by ID, and each device's station reference resolves to that same entity.
+Scope choices share scope entities across parents through `subscope_of` edges.
+Catalog entries appear in matching order and can be anonymous. Registration
+summaries contain one application and grant association per entity.
+
+Each record is written once. Readers can use `Reader::observe()` to detect repeated
+writes before using the completed graph. Only the enclosing message and its
+authenticated connection establish who supplied the records.
+
+`Media` stores finite distances in **metres**. Catalog and device-list readers
+require a positive width and, for fixed stock, a positive height.
 
 A printer's `document_formats` describes what its local print system accepts. Printer
 fingerprints are descriptive hints; they do not grant a printer a language or replace
@@ -48,7 +57,7 @@ local device information when choosing raw pass-through versus conversion.
 
 ## Building
 
-The crate and applications using it pin the same Ankurah revision as the Ankurah Commons.
+Cargo fetches the pinned Ankurah Commons revision and Ankurah 0.10.2.
 
 ```sh
 cargo test --workspace

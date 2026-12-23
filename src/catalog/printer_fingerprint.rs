@@ -1,5 +1,4 @@
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 use serde::{Deserialize, Serialize};
 
 use crate::mime_type::MimeTypes;
@@ -11,7 +10,7 @@ use crate::mime_type::MimeTypes;
 /// Fingerprints are ordered; the first matching `names_driver` rule wins. They may be
 /// offered in a catalog for display or test-page selection, but printing never requires
 /// a remote catalog lookup. `Created` and `Closed` record their lifecycle.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[component(mint = "printer_fingerprint.evpack")]
 #[component(no_ffi)]
 pub struct PrinterFingerprint {

@@ -1,47 +1,37 @@
-use ankurah::Component;
-use ankurah::EntityId;
-use ankurah_commons::envelope::{DecodeError, DecodedRows, EntityRows, EnvelopeComponent, Limits, ReadError};
+use crate::requests::Entry;
+use ankurah::{stream::Error as ReadError, Component, EntityId};
 
-/// The devices a station lists, and the station itself: the answer to a `DoListDevices`, and to a
-/// computer's `InvitationClaim`. A row for each device, under the device's entity id, holds
-/// `Device` with `Printer`, and with `Media` once someone has said what the printer is loaded
-/// with, or `Device` with `Scale`; a row under the station's own entity id holds its `Station`,
-/// which each `Device` names. The station row is optional in a device listing and required in
-/// an invitation claim. Every listed device belongs to that same station.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq)]
-#[component(mint = "device_listing.evpack")]
-#[component(no_ffi)]
-pub struct DeviceListing {
-    /// A row for each device listed, and one for the station, in the order the station gives.
-    #[active_type(LWW)]
-    pub entries: EntityRows,
-}
+/// Marks a response containing one station's devices. Each device has its
+/// own ID and names its station. Pairing also includes that station in the graph.
+#[derive(Component, Debug, Clone, PartialEq)]
+#[component(mint = "device_listing.evpack", no_ffi)]
+pub struct DeviceListing {}
 
 impl DeviceListing {
-    /// Reads one station's devices, checking that every row names a record, that a device has
-    /// exactly one kind, and that all devices refer to the same station. The returned rows keep
-    /// their order and components for the caller's own tuple reads.
-    pub fn read(&self, limits: &Limits) -> Result<DecodedRows, DeviceListingError> {
+    /// Check the entities accompanying the entry point before using the devices.
+    pub fn validate(&self, entities: &[Entry]) -> Result<(), DeviceListingError> {
         use super::{Device, Media, Printer, Scale, Station};
-        let rows = self.entries.decode(limits)?;
-        let mut ids = std::collections::HashSet::new();
         let mut station = None;
         let mut devices_station = None;
-        for row in rows.iter() {
-            let id = row.entity_id().ok_or(DeviceListingError::MissingId)?;
+        let mut ids = std::collections::HashSet::new();
+        for entity in entities {
+            let id = entity.entity_id().ok_or(DeviceListingError::MissingId)?;
             if !ids.insert(id) {
                 return Err(DeviceListingError::RepeatedId(id));
             }
-            if row.has::<Station>() {
-                if row.has::<Device>() || row.has::<Printer>() || row.has::<Scale>() || row.has::<Media>() {
+            if entity.has::<Station>()? {
+                if entity.has::<Device>()? || entity.has::<Printer>()? || entity.has::<Scale>()? || entity.has::<Media>()? {
                     return Err(DeviceListingError::MixedStation(id));
                 }
-                row.get::<Station>()?;
+                entity.get::<Station>()?;
                 if station.replace(id).is_some() {
                     return Err(DeviceListingError::MultipleStations);
                 }
             } else {
-                let (device, printer, scale, media) = row.get::<(Device, Option<Printer>, Option<Scale>, Option<Media>)>()?;
+                let device = entity.get::<Device>()?;
+                let printer = entity.get_opt::<Printer>()?;
+                let scale = entity.get_opt::<Scale>()?;
+                let media = entity.get_opt::<Media>()?;
                 if printer.is_some() == scale.is_some() {
                     return Err(DeviceListingError::DeviceKind(id));
                 }
@@ -51,7 +41,7 @@ impl DeviceListing {
                 if media.is_some_and(|media| media.width.meters() <= 0.0 || media.height.is_some_and(|height| height.meters() <= 0.0)) {
                     return Err(DeviceListingError::InvalidMedia(id));
                 }
-                let owner = device.station.id();
+                let owner = device.station.id().map_err(|_| DeviceListingError::DifferentStations)?;
                 if devices_station.replace(owner).is_some_and(|previous| previous != owner) {
                     return Err(DeviceListingError::DifferentStations);
                 }
@@ -60,27 +50,24 @@ impl DeviceListing {
         if station.zip(devices_station).is_some_and(|(listed, named)| listed != named) {
             return Err(DeviceListingError::DifferentStations);
         }
-        Ok(rows)
+        Ok(())
     }
 
-    /// Reads the answer to an invitation claim, which must identify the station itself even
-    /// when the invitation offers no device.
-    pub fn read_claim(&self, limits: &Limits) -> Result<DecodedRows, DeviceListingError> {
-        let rows = self.read(limits)?;
-        if !rows.iter().any(|row| row.has::<super::Station>()) {
+    /// Pairing requires a station even if it has no devices.
+    pub fn validate_claim(&self, entities: &[Entry]) -> Result<(), DeviceListingError> {
+        self.validate(entities)?;
+        if !entities.iter().any(|entity| matches!(entity.has::<super::Station>(), Ok(true))) {
             return Err(DeviceListingError::MissingStation);
         }
-        Ok(rows)
+        Ok(())
     }
 }
 
 #[derive(Debug, thiserror::Error)]
 pub enum DeviceListingError {
     #[error(transparent)]
-    Decode(#[from] DecodeError),
-    #[error(transparent)]
     Read(#[from] ReadError),
-    #[error("a device listing row has no entity id")]
+    #[error("a device listing entity has no ID")]
     MissingId,
     #[error("the device listing repeats record {0}")]
     RepeatedId(EntityId),

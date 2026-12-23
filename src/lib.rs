@@ -5,7 +5,7 @@
 //! Scopes and scope membership likewise use the Commons' components.
 //!
 //! Each component names its checked-in `.evpack` definitions. Ankurah installs them on first
-//! use, so applications need no model list or seeding step. The Commons' envelope carries
+//! use, so applications need no model list or seeding step. Ankurah Stream carries
 //! component and property entity IDs without assigning permanent numeric property keys.
 
 pub mod authority;

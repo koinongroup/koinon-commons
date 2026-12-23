@@ -1,11 +1,10 @@
 //! Public keys, by which components name stations, parties and applications: a station by its own
 //! record, where an authority is honoured, whom a grant is for, and which application a
-//! request is for; and by which a reader asks whether an application's key signed an envelope.
+//! request is for; and by which a reader asks whether an application's key signed a stream.
 
 use std::fmt;
 
 use ankurah::{property::PropertyError, value::Value, Property};
-use ankurah_commons::envelope::Identity;
 use ed25519_dalek::VerifyingKey;
 use serde::{Deserialize, Serialize};
 
@@ -43,12 +42,6 @@ impl PublicKey {
     /// The key's text: its 32 bytes as 64 lower-case hexadecimal digits.
     pub fn text(&self) -> String {
         lower_hex(&self.0)
-    }
-
-    /// The key as Ankurah's envelope names a signer, so that a reader asks whether it signed an
-    /// envelope.
-    pub fn identity(&self) -> Identity {
-        Identity::Ed25519(self.0)
     }
 }
 
