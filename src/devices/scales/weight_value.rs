@@ -2,9 +2,8 @@ use std::fmt;
 
 use ankurah::{property::PropertyError, value::Value, Property};
 
-/// The number a scale read, in its reading's unit: finite, and below zero when the scale reads
-/// so, as a tared scale does when its load is lifted. A reading of no number, which an envelope
-/// could carry as an infinity or a NaN, does not read. Stored as an `f64`.
+/// A finite reading in the scale's unit. Tared scales can report negative
+/// values. Decoding rejects infinities and NaN.
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 pub struct WeightValue(f64);
 

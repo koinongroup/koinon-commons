@@ -1,5 +1,4 @@
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 use serde::{Deserialize, Serialize};
 
 use crate::public_key::PublicKey;
@@ -9,7 +8,7 @@ use crate::public_key::PublicKey;
 /// `Closed`, and signing in again to the same node, the one with the same key, reopens the
 /// record, so that whatever names the record, such as the origin of a job, still names that
 /// node.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[component(mint = "node_link.evpack")]
 #[component(no_ffi)]
 pub struct NodeLink {

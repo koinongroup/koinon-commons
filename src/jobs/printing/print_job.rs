@@ -1,20 +1,17 @@
 use ankurah::Component;
-use ankurah_commons::envelope::{ContentRef, EnvelopeComponent};
+use ankurah_commons::property::ContentRef;
 
 use super::Copies;
 use crate::mime_type::MimeType;
 
-/// What a print prints: the job's id, the document's format, how many copies, and the document,
-/// by its hash and its length, which binds the document that follows a `DoPrint`'s envelope on its
-/// stream, as the message's attachment. A `DoPrint` carries it, and a station's journal and a
-/// registry's record of the job keep it. What it prints is set when the job is taken and never
-/// changes: a repeat of the request is compared with it, and a request under the same id that
-/// asks for something else is refused.
+/// The job ID, document format, copy count and content reference. The
+/// signed request binds the attachment to its hash and length. A retry
+/// under the same job ID must describe the same job.
 ///
 /// The document itself is not kept. A registry passes a job on only to a station connected to it
 /// at that moment, and refuses the job when the station is not, so it never holds a document to
 /// send later; the caller repeats the request once the station is back.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq)]
+#[derive(Component, Debug, Clone, PartialEq)]
 #[component(mint = "print_job.evpack")]
 #[component(no_ffi)]
 pub struct PrintJob {

@@ -1,5 +1,4 @@
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 
 use super::InvitationSecret;
 use crate::name::Name;
@@ -8,10 +7,10 @@ use crate::name::Name;
 /// The station validates that the invitation is open and unexpired, then records the
 /// application's principal, key ownership and grant. Claiming an invitation does not
 /// establish authority for any other key. The secret is omitted from debug output.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq)]
+#[derive(Component, Debug, Clone, PartialEq)]
 #[component(mint = "invitation_claim.evpack")]
 #[component(no_ffi)]
-#[envelope(must_understand)]
+#[component(must_understand)]
 pub struct InvitationClaim {
     pub secret: InvitationSecret,
     /// What the computer calls itself, such as "Front desk Mac": the name under which the station

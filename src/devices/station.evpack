@@ -1,8 +1,8 @@
-[x7iVWAhMXd77hZaS-CRE598fanpmtDia7M_pQI-fKpU]
+[SoDO1w_m8AAmjHjw7pS4BDb3CQF93Tkl4bc0CpIJxWU]
 nonce: u4xOrAIxEwsOUVpGJTlLaaB02VfiMaGRxb8W5nCaKuk, timestamp: 2026-11-20T06:51:23.427Z
 lww: { label: "devices.station", name: "Station" }, member: system:model
 
-[YEir7jUuQgbsYGJQY1cXRWdIFJMf3rgvtaotfuuraoE]
+[WoUZGd01ZTg6An0-yg3HZnzQHEJxqtn_TJn9J8CPKw4]
 nonce: k-Kbsab5UHUSoHw8z3o03uUhOqLVrp0mvEC4qXIBJwU, timestamp: 2026-11-20T06:51:23.427Z
 lww: {
     name: "public_key"
@@ -13,7 +13,7 @@ lww: {
 }
 member: system:property
 
-[DB5PD3FuGIDgCuS7KanVrddY7oXga2S3_jHKjQgpsEo]
+[9E8MZv3u9FP2pA55SKI0TvAQSy8H2MqV0EjU56RN2Fs]
 nonce: PJ-3Wi04pivwVJlFS0aZ16L8HhFslApJ28GCMWN4k4Y, timestamp: 2026-11-20T06:51:23.427Z
 lww: {
     model: $devices.station
@@ -22,7 +22,7 @@ lww: {
 }
 member: system:model-property
 
-[sIfYWZ7pLs7btNnecBf5brIZ0y_hkp1sWTaOWDcmXbU]
+[JtGgtcL_ufe1LTese5T1CGHkzUNbjwNjl1RAJaBTWPA]
 nonce: rHB-iEFC4RtJx6BNX-1Wt8qq-07R0lMpZMqjq9TNl9M, timestamp: 2026-11-20T06:51:23.427Z
 lww: {
     name: "name"
@@ -33,7 +33,7 @@ lww: {
 }
 member: system:property
 
-[ksqaGQY2qwUL1DvLUSuwAoFOgv9bWG6zzDJ8A0TaLXE]
+[Ihru__v1Ca7Cq5qvR90n6lu72yrl64bGj4LpDNGx-b4]
 nonce: vxBBntrTqij5ip8MMAikfOiINmPEAPbRoDS4xqpvBNE, timestamp: 2026-11-20T06:51:23.427Z
 lww: {
     model: $devices.station

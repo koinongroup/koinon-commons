@@ -1,14 +1,15 @@
-//! Shared components through real envelope streams and local Ankurah storage.
+//! Shared components through Ankurah streams and local Ankurah storage.
 
+mod graphs;
 mod installation;
 mod protocol;
 mod request_shapes;
-mod rows;
 
 use ankurah::{property::Ref, EntityId};
 use ankurah_commons::{
-    envelope::{ContentRef, EntityRows, Envelope, EnvelopeComponent, Limits, ReadError},
+    property::ContentRef,
     property::{measure::Distance, Ulid},
+    stream::{Error as ReadError, Reader, Writer},
 };
 use ed25519_dalek::SigningKey;
 use koinon_commons::{
@@ -17,7 +18,7 @@ use koinon_commons::{
     mime_type::{MimeType, MimeTypes},
     name::Name,
     public_key::PublicKey,
-    requests::{request_operation, RequestShapeError},
+    requests::{component_id, request_operation, Entry, RequestShapeError},
 };
 use std::error::Error;
 
@@ -56,4 +57,15 @@ fn printer() -> (Device, Printer, Media) {
 }
 fn scale() -> Device {
     Device { station: Ref::new(station_record()), system_name: "scale-1".into(), name: "Scale".into() }
+}
+
+fn message<K>(components: impl ankurah::stream::IntoEntity<K, Error = ReadError>) -> Entry {
+    futures::executor::block_on(async {
+        let writer = Writer::in_memory(&ankurah::stream::SigningKey::from_bytes(&[1; 32]));
+        writer.insert_entry_point(components).await.unwrap();
+        let bytes = writer.finish().await.unwrap();
+        let (graph, tail) = Reader::new(bytes.as_slice()).read_all().await.unwrap();
+        assert!(tail.is_empty());
+        graph.entry_point().unwrap()
+    })
 }

@@ -1,12 +1,11 @@
 use ankurah::Component;
-use ankurah_commons::envelope::EnvelopeComponent;
 
 use super::{WeightStatus, WeightUnit, WeightValue};
 
 /// What a scale read, in the unit it read in, and whether it had settled: the answer to a weigh,
 /// which a registry passes on to the caller that asked. It is out of date as soon as it is read,
 /// so a station keeps none; a log of weighs could.
-#[derive(Component, EnvelopeComponent, Debug, Clone, PartialEq)]
+#[derive(Component, Debug, Clone, PartialEq)]
 #[component(mint = "scale_reading.evpack")]
 #[component(no_ffi)]
 pub struct ScaleReading {

@@ -3,8 +3,6 @@ name = "koinon-commons"
 version = "0.0.0"
 edition.workspace = true
 license.workspace = true
-# Not yet: crates.io refuses git dependencies, and this builds against an unreleased
-# revision of Ankurah.
 publish = false
 
 [dependencies]
@@ -12,7 +10,7 @@ ankurah = { workspace = true }
 ankurah-commons = { workspace = true }
 # The keys components name stations, parties and applications by, each checked to be a key. The
 # major version iroh's keys use, so that a node converts between the two without a second copy of
-# the curve. Its tests also sign envelopes with keys of it.
+# the curve. Tests also sign streams with these keys.
 ed25519-dalek = "3"
 serde = { version = "1", features = ["derive"] }
 # The JSON arrays in which lists of MIME types are stored.
@@ -23,6 +21,7 @@ thiserror = "2"
 url = "2"
 
 [dev-dependencies]
+futures = "0.3"
 # First-use installation and record composition on both local storage engines.
 ankurah-storage-sled = { workspace = true }
 ankurah-storage-sqlite = { workspace = true }
@@ -38,18 +37,16 @@ edition = "2021"
 license = "MIT OR Apache-2.0"
 
 [workspace.dependencies]
-# Use one Ankurah revision across the application and both Commons.
-ankurah = { git = "https://github.com/ankurah/ankurah", rev = "98627f862e0f913711ad2431077bcb8836bcbb00", features = [
-  "derive",
-] }
-ankurah-storage-sled = { git = "https://github.com/ankurah/ankurah", rev = "98627f862e0f913711ad2431077bcb8836bcbb00" }
-ankurah-storage-sqlite = { git = "https://github.com/ankurah/ankurah", rev = "98627f862e0f913711ad2431077bcb8836bcbb00" }
-# General components, request/reply types and the envelope codec.
-ankurah-commons = { git = "https://github.com/ankurah/commons", rev = "b7261370bece709ec6d34641073e1cea9ed3d8ab", features = [
+# Use one Ankurah release across the application and both Commons.
+ankurah = { version = "0.10.2", features = ["derive"] }
+ankurah-storage-sled = "0.10.2"
+ankurah-storage-sqlite = "0.10.2"
+# General components, request/reply types and the stream API.
+ankurah-commons = { git = "https://github.com/ankurah/commons", rev = "0af4df6df043e6662bb06644abcd71ce98a82d40", features = [
   "records",
   "requests",
   "scopes",
   "authority",
-  "envelope",
+  "stream",
   "no-ffi",
 ] }
