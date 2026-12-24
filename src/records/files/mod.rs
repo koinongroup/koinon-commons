@@ -1,5 +1,5 @@
 //! Files that records come in from and go out to: a run that read or wrote one; the file, its
-//! content and its format; and the run that last wrote a record out.
+//! content and its format; and the export run that a record was billed on.
 
 mod export_run;
 mod exported_in;

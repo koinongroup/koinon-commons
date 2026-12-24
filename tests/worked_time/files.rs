@@ -3,7 +3,7 @@
 use std::collections::BTreeSet;
 
 use ankurah::View;
-use ankurah_commons::property::ContentRef;
+use ankurah_commons::{property::ContentRef, records::Closed};
 use koinon_commons::records::{About, ExportRun, ExportedIn, File, FileContent, FileFormat, ImportRun};
 
 use crate::*;
@@ -11,14 +11,17 @@ use crate::*;
 /// What the file of an export run held.
 const FILE: &[u8] = b"date,hours\n2027-01-15,1.5\n";
 
-/// Makes an export run that wrote [`FILE`], and says which it is.
+/// Makes an export run that wrote [`FILE`], and with it the record of the file's content, and says
+/// which run it is.
 async fn exported(context: &Context) -> Outcome<EntityId> {
     let format = FileFormat { file_format: "timesheet_csv".into() };
-    let run = (ExportRun {}, format, File { file: ContentRef::to(FILE) }, ScopeMember { scope: space() }, created());
+    let (file, member) = (File { file: ContentRef::to(FILE) }, ScopeMember { scope: space() });
+    let content = FileContent { file_content: FILE.to_vec() };
     let transaction = context.begin();
-    let id = transaction.create(&run).await?.0.id();
+    let run = transaction.create(&(ExportRun {}, format, file.clone(), member.clone(), created())).await?.0.id();
+    transaction.create(&(content, file, About { about: Some(run) }, member, created())).await?;
     transaction.commit().await?;
-    Ok(id)
+    Ok(run)
 }
 
 #[tokio::test]
@@ -40,10 +43,6 @@ async fn an_import_run_names_the_file_it_read_and_what_that_was_recognised_as() 
 async fn the_content_of_a_file_is_found_by_its_run_and_comes_with_no_query_for_runs() -> Outcome {
     on_each_engine(async |context| {
         let run = exported(&context).await?;
-        let content = FileContent { file_content: FILE.to_vec() };
-        let (file, member) = (File { file: ContentRef::to(FILE) }, ScopeMember { scope: space() });
-        make(&context, (content, file, About { about: Some(run) }, member, created())).await?;
-
         let selection = ("about = ? AND scope = ? AND by = ?", run, space(), worker());
         let found = context.fetch::<(FileContent, File, About, ScopeMember, Created)>(selection).await?;
         let [(content, file, ..)] = found.as_slice() else { panic!("one content, not {}", found.len()) };
@@ -58,11 +57,11 @@ async fn the_content_of_a_file_is_found_by_its_run_and_comes_with_no_query_for_r
 }
 
 #[tokio::test]
-async fn an_entry_is_found_by_the_export_run_that_last_wrote_it() -> Outcome {
+async fn an_entry_is_found_by_the_export_run_it_is_billed_on_and_by_another_once_that_was_undone() -> Outcome {
     on_each_engine(async |context| {
         let entry = make_entry(&context, at(0), Some(at(90))).await?;
         let (first, second) = (exported(&context).await?, exported(&context).await?);
-        let written_by = async |run: EntityId| {
+        let billed_on = async |run: EntityId| {
             let found = context.fetch::<(TimeEntry, ExportedIn)>(("exported_in = ?", run)).await;
             found.map(|found| found.iter().map(|(entry, _)| entry.id()).collect::<Vec<_>>())
         };
@@ -70,19 +69,20 @@ async fn an_entry_is_found_by_the_export_run_that_last_wrote_it() -> Outcome {
         let transaction = context.begin();
         transaction.get::<TimeEntry>(&entry).await?.add_components(ExportedIn { exported_in: Ref::new(first) }).await?;
         transaction.commit().await?;
-        assert_eq!((written_by(first).await?, written_by(second).await?), (vec![entry], vec![]));
+        assert_eq!((billed_on(first).await?, billed_on(second).await?), (vec![entry], vec![]));
 
         let transaction = context.begin();
+        let undone = Closed { closed: Some(at(95)), by: Some(worker()), outcome: None, reason: None };
+        transaction.get::<ExportRun>(&first).await?.add_components(undone).await?;
         transaction.get::<ExportedIn>(&entry).await?.exported_in()?.set(&Ref::new(second))?;
         transaction.commit().await?;
-        assert_eq!((written_by(first).await?, written_by(second).await?), (vec![], vec![entry]));
+        assert_eq!((billed_on(first).await?, billed_on(second).await?), (vec![], vec![entry]));
         Ok(())
     })
     .await
 }
 
-// Time that another tool had written out before its records were brought in is named by an export run
-// that wrote no file.
+// Time that was billed before its records were brought in names an export run that wrote no file.
 #[tokio::test]
 async fn an_export_run_that_wrote_no_file_is_found_beside_one_that_did() -> Outcome {
     on_each_engine(async |context| {
