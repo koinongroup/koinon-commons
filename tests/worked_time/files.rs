@@ -8,7 +8,7 @@ use koinon_commons::records::{About, ExportRun, ExportedIn, File, FileContent, F
 
 use crate::*;
 
-/// What the file of an export run held.
+/// What the file of a run held.
 const FILE: &[u8] = b"date,hours\n2027-01-15,1.5\n";
 
 /// Makes an export run that wrote [`FILE`], and with it the record of the file's content, and says
@@ -24,21 +24,6 @@ async fn exported(context: &Context) -> Outcome<EntityId> {
     Ok(run)
 }
 
-#[tokio::test]
-async fn an_import_run_names_the_file_it_read_and_what_that_was_recognised_as() -> Outcome {
-    on_each_engine(async |context| {
-        let file = File { file: ContentRef::to(FILE) };
-        let format = FileFormat { file_format: "timesheet_csv".into() };
-        make(&context, (ImportRun {}, format, file.clone(), ScopeMember { scope: space() }, created())).await?;
-        let selection = ("file_format = 'timesheet_csv' AND scope = ? AND by = ?", space(), worker());
-        let found = context.fetch::<(ImportRun, FileFormat, File, ScopeMember, Created)>(selection).await?;
-        assert_eq!(found.len(), 1);
-        assert_eq!(found[0].2.to_model()?, file);
-        Ok(())
-    })
-    .await
-}
-
 /// Makes an import run that has brought in nothing yet of 40 records, and says which run it is.
 async fn began_an_import(context: &Context) -> Outcome<EntityId> {
     let progress = ImportProgress { stage: "coming_in".into(), brought_in: 0, planned: 40 };
@@ -47,6 +32,19 @@ async fn began_an_import(context: &Context) -> Outcome<EntityId> {
     let run = transaction.create(&(ImportRun {}, progress, format, file, ScopeMember { scope: space() }, created())).await?.0.id();
     transaction.commit().await?;
     Ok(run)
+}
+
+#[tokio::test]
+async fn an_import_run_names_the_file_it_read_and_what_that_was_recognised_as() -> Outcome {
+    on_each_engine(async |context| {
+        let run = began_an_import(&context).await?;
+        let selection = ("file_format = 'timesheet_csv' AND scope = ? AND by = ?", space(), worker());
+        let found = context.fetch::<(ImportRun, ImportProgress, FileFormat, File, ScopeMember, Created)>(selection).await?;
+        let [(import, _, _, file, ..)] = found.as_slice() else { panic!("one run, not {}", found.len()) };
+        assert_eq!((import.id(), file.file()?), (run, ContentRef::to(FILE)));
+        Ok(())
+    })
+    .await
 }
 
 #[tokio::test]
@@ -79,12 +77,14 @@ async fn a_stage_and_the_counts_that_two_devices_write_at_once_both_stand() -> O
     on_each_engine(async |context| {
         let run = began_an_import(&context).await?;
         let (counting, keeping) = (context.begin(), context.begin());
-        counting.get::<ImportProgress>(&run).await?.brought_in()?.set(&15)?;
+        let counts = counting.get::<ImportProgress>(&run).await?;
+        counts.brought_in()?.set(&15)?;
+        counts.planned()?.set(&38)?;
         keeping.get::<ImportProgress>(&run).await?.stage()?.set(&"in_place".into())?;
         counting.commit().await?;
         keeping.commit().await?;
 
-        let kept_in_part = ImportProgress { stage: "in_place".into(), brought_in: 15, planned: 40 };
+        let kept_in_part = ImportProgress { stage: "in_place".into(), brought_in: 15, planned: 38 };
         assert_eq!(context.get::<ImportProgress>(run).await?.to_model()?, kept_in_part);
         Ok(())
     })
