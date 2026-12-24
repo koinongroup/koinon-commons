@@ -1,0 +1,23 @@
+[oQZ9BpYWeFexI4Hwq7sOsY-F3sYNjgsIRPIc1ytIVME]
+nonce: ce2Oy7hB9QfxFdBJzYDD3ps2uBH6VScqJVqUbe9maGY, timestamp: 2026-12-24T08:09:01.188Z
+lww: { label: "org.koinon.commons.records.file_content", name: "FileContent" }, member: system:model
+
+[s3-GRMCA_AfyChTTqlhKwqTGC27f6j65qFiFfifhKVg]
+nonce: IXykPgiaQVXegOvpElKjzZZu57vDxOQLBfmUTEconUw, timestamp: 2026-12-24T08:09:01.188Z
+lww: {
+    name: "file_content"
+    backend: "lww"
+    value_type: "binary"
+    minted_for: $org.koinon.commons.records.file_content
+    target_model: none
+}
+member: system:property
+
+[PIMCYwZW1YxrB6bJrFXoxhMTc6JgK-y7A7J1vRDL_OI]
+nonce: xmTjxlTXg7BxoTpsq8SBmhYjdshWcYCHO9ejfDGfsbw, timestamp: 2026-12-24T08:09:01.188Z
+lww: {
+    model: $org.koinon.commons.records.file_content
+    property: $file_content
+    optional: false
+}
+member: system:model-property

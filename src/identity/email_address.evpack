@@ -1,0 +1,27 @@
+[sULBTjM8vhQhiwjEafB1vuonFDBpsEU3OQ1NqqUu4v4]
+nonce: 9DteztPUeMkIjxBQK1DA44jLqPzGQT08YaXxRXg8VHU, timestamp: 2026-12-24T08:09:01.149Z
+lww: {
+    label: "org.koinon.commons.identity.email_address"
+    name: "EmailAddress"
+}
+member: system:model
+
+[ySThC6oeS3gq_8KjORR6BllzYpQ4UCIqRf9n6ZB1CpA]
+nonce: cQu95nDEwq1uBaGlH6Mb23P_ksyUOiiU5Q7C25PaoXQ, timestamp: 2026-12-24T08:09:01.149Z
+lww: {
+    name: "email_address"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.koinon.commons.identity.email_address
+    target_model: none
+}
+member: system:property
+
+[1AuriIRY0texZHSbYjijFvfPjtpPm3ywzNI9Pn3dJVc]
+nonce: mV6d6DU24OYMSP7hRUDuzF_C5_tiXWNKiP09eL7Qirw, timestamp: 2026-12-24T08:09:01.149Z
+lww: {
+    model: $org.koinon.commons.identity.email_address
+    property: $email_address
+    optional: true
+}
+member: system:model-property

@@ -1,0 +1,27 @@
+[sCbFB2d2zGEUBTWD-EAejBTijN0gvAffg7zttXzI0AI]
+nonce: MGDGS6yrLli6bcyJGfSsktaoTQ-uEXolaybI1NsNCj4, timestamp: 2026-12-24T08:09:00.930Z
+lww: {
+    label: "org.koinon.commons.billing.accounting_name"
+    name: "AccountingName"
+}
+member: system:model
+
+[HH84GDhS-hHhedNiNpgAmuBUOpZWBy1hvTGsf5t-y9E]
+nonce: qCjTLLYqFunB0HL6jz0HoOdE7JDT3nbgzK63NP2cG4g, timestamp: 2026-12-24T08:09:00.931Z
+lww: {
+    name: "accounting_name"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.koinon.commons.billing.accounting_name
+    target_model: none
+}
+member: system:property
+
+[lFN8YmXjhhndf0P0kYWmt2LcnKOX6OO6K1iw0AqWCzE]
+nonce: XcNhrxZCrteDUe3n0tLmiF-3-L8Lw-OkXE3y9Xq3hhg, timestamp: 2026-12-24T08:09:00.932Z
+lww: {
+    model: $org.koinon.commons.billing.accounting_name
+    property: $accounting_name
+    optional: true
+}
+member: system:model-property

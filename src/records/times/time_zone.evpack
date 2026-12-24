@@ -1,0 +1,23 @@
+[24F8gC3fEUEDmpMhakJYgLmPTx5KfgtXRbkB_mgSaQQ]
+nonce: mnJrnom8ZndnKvMCIN6XfbTvitPJ9KNzrdlu44W6LZU, timestamp: 2026-12-24T08:09:01.416Z
+lww: { label: "org.koinon.commons.records.time_zone", name: "TimeZone" }, member: system:model
+
+[rG_6CTmmgh8MuLzNeP6R9xvjUXcZvS7L4iBYMVqOjDM]
+nonce: w9vFi-_Yt-lsOyhcCQ-Sc_pbOEUoo3hYYjeKKUo1tN8, timestamp: 2026-12-24T08:09:01.416Z
+lww: {
+    name: "time_zone"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.koinon.commons.records.time_zone
+    target_model: none
+}
+member: system:property
+
+[m7KfTEHVGP-Mx_QSCACLf31gA7Ca1hOtoynEiGQxQUk]
+nonce: q_iXe9dTpjLGS6UgBf2hMRaD9_aWSmhSxJcevWfVSAM, timestamp: 2026-12-24T08:09:01.416Z
+lww: {
+    model: $org.koinon.commons.records.time_zone
+    property: $time_zone
+    optional: false
+}
+member: system:model-property

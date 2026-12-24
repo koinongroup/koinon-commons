@@ -1,0 +1,43 @@
+[Hu30XxXQOtH0IkWdq6GLZ0ml43E0QLlb6gPXqi26ptE]
+nonce: IurFAmGNim8REQirAXxzC4X-jfodmlpig_nA6goytH0, timestamp: 2026-12-24T08:09:01.388Z
+lww: { label: "org.koinon.commons.records.span", name: "Span" }, member: system:model
+
+[bufUhGWe_58qwMlg4j-3v-6IF5yGifRzfcxyXiGZY40]
+nonce: b0hFpOrEkAkXhqzoEBOcEyjYKOJV69ZN2AwyAA768MA, timestamp: 2026-12-24T08:09:01.388Z
+lww: {
+    name: "started"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.koinon.commons.records.span
+    target_model: none
+}
+member: system:property
+
+[yrRRS_ReLuyD8lJMznI1JLe6Bt_NY-OmhiYJ9bpCjJo]
+nonce: QeFs8LEIID2rN_zD7j0IYQXso4aBPuhllGMP6pMj-W8, timestamp: 2026-12-24T08:09:01.388Z
+lww: {
+    model: $org.koinon.commons.records.span
+    property: $started
+    optional: false
+}
+member: system:model-property
+
+[JQ2XBTUYYDjcfPs_h7dx8350YqTUAEoG2iNla1MwfC0]
+nonce: nmty-zLrNXlvSaSIW30xcEvPZV4IBI5VmB4fIMYdZco, timestamp: 2026-12-24T08:09:01.388Z
+lww: {
+    name: "ended"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.koinon.commons.records.span
+    target_model: none
+}
+member: system:property
+
+[NrC2OsUWAXOnJz5MnNhe08ShUaGGCVxtT1DmRFo8AnY]
+nonce: JqT72iB3Rcd_WvzhjuRipkUNTK168BVnGjVFkUgbq3k, timestamp: 2026-12-24T08:09:01.388Z
+lww: {
+    model: $org.koinon.commons.records.span
+    property: $ended
+    optional: true
+}
+member: system:model-property

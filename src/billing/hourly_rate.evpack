@@ -1,0 +1,43 @@
+[ckvOBrVDeYf9Z-rVxvwdZp81gIloFVzXPMnNVcGN2XI]
+nonce: GT6IKc5nRK4M6kQ0xww9DMXe6aGqudeyb5qOpubVZKQ, timestamp: 2026-12-24T08:09:01.064Z
+lww: { label: "org.koinon.commons.billing.hourly_rate", name: "HourlyRate" }, member: system:model
+
+[MXhrlqXz4NjRHMPSjF4h9WozxOd-Vc91BWjMiZKS_Mg]
+nonce: _usUHTwKoPd0ixx-Pv4FxHqKR3QwypcQdb0RxrGgXxA, timestamp: 2026-12-24T08:09:01.064Z
+lww: {
+    name: "amount"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.koinon.commons.billing.hourly_rate
+    target_model: none
+}
+member: system:property
+
+[B6Uo9grlBM9fcrJIqGTiCENQcUbEWrZ207Ff5-G41gk]
+nonce: bZH_E-b7Pxt1vOrfvI09V7NorZMahJK9ByR0IzlqsZ0, timestamp: 2026-12-24T08:09:01.064Z
+lww: {
+    model: $org.koinon.commons.billing.hourly_rate
+    property: $amount
+    optional: false
+}
+member: system:model-property
+
+[1cuarw5STzzEOLkM9ns-4f5fboYQ-NEydmDvVcVnhsw]
+nonce: vJcoKzjwJkSYGzKPG8x22XY8m7NF0GdhmCdF7sK5BqQ, timestamp: 2026-12-24T08:09:01.064Z
+lww: {
+    name: "currency"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.koinon.commons.billing.hourly_rate
+    target_model: none
+}
+member: system:property
+
+[3qtIppTaWpeCp9xUq4RD7knWnEQgeQPZdcIKqY_PeoU]
+nonce: uW5ZTiHRio0b6ex7DBUvCU6cpyUSj2NVjDev5OBED-w, timestamp: 2026-12-24T08:09:01.064Z
+lww: {
+    model: $org.koinon.commons.billing.hourly_rate
+    property: $currency
+    optional: false
+}
+member: system:model-property

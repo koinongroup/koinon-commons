@@ -1,0 +1,23 @@
+[H6QFs5FJ4_PaQk4r39BKaiKNBVADnG2qGtxjS1lOJNA]
+nonce: aRw72BXlKj2jAB7i5xQua5JJ9JNBWiQruLNyOGtu92c, timestamp: 2026-12-24T08:09:00.959Z
+lww: { label: "org.koinon.commons.billing.billable", name: "Billable" }, member: system:model
+
+[g5dFw40HcIAWfPPlfYDT2p_o8Y2vAjxyVjuACsISKa8]
+nonce: lsD7NPca9uB_cXy_4O8eel7-SY-tdyNXUFm1Z0jabD8, timestamp: 2026-12-24T08:09:00.959Z
+lww: {
+    name: "billable"
+    backend: "lww"
+    value_type: "bool"
+    minted_for: $org.koinon.commons.billing.billable
+    target_model: none
+}
+member: system:property
+
+[KyXFBt1-S39LVzDbSwsb-2kXxsODuwRIfwnMjY6o6So]
+nonce: 5w4qSMTqu_iHU162_OlZPWYcuYkAcgkob6LniZlTt5E, timestamp: 2026-12-24T08:09:00.959Z
+lww: {
+    model: $org.koinon.commons.billing.billable
+    property: $billable
+    optional: false
+}
+member: system:model-property

@@ -1,0 +1,10 @@
+use ankurah::Component;
+use serde::{Deserialize, Serialize};
+
+/// A customer, and not a program: a party that the space named by the Ankurah Commons'
+/// `ScopeMember` bills. This component has no property of its own: the Ankurah Commons'
+/// `Title` is what the space calls the client.
+#[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[component(mint = "client.evpack")]
+#[component(no_ffi)]
+pub struct Client {}
