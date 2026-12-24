@@ -5,15 +5,17 @@ use serde::{Deserialize, Serialize};
 /// undoes the import; what a person later does to single records does not.
 ///
 /// `stage` is one word in snake case, and only goes forward. `coming_in`: records are still being
-/// brought in, or the import broke off meanwhile. `in_place`: this run brings in nothing more.
-/// `being_undone`: those of the records that name the run in the Ankurah Commons' `Via` which are
-/// still open are being taken out, with the outcome `undone` in the Ankurah Commons' `Closed`,
-/// until none is open and the run itself is closed; a closed run stays at this. While it is
-/// anything but `in_place`, or a word you do not know, do not bill or total the records that name
-/// the run as if they were all there. While any import run in the same scope is `coming_in`, do
-/// not bill the records of the other import runs there either: they may be parts of the same time.
+/// brought in, or the import broke off meanwhile. `in_place`: this run brings in nothing more,
+/// because it has finished, or because someone keeps what had come when it stopped.
+/// `being_undone`, which may follow either: those of the records that name the run in the Ankurah
+/// Commons' `Via` which are still open are being taken out, with the outcome `undone` in the
+/// Ankurah Commons' `Closed`, until none is open and the run itself is closed; a closed run stays
+/// at this. While it is anything but `in_place`, or a word you do not know, do not bill or total
+/// the records that name the run as if they were all there. While any import run in the same scope
+/// is `coming_in`, do not bill the records of the other import runs there either: they may be
+/// parts of the same time.
 ///
-/// `brought_in` is how many of the records that name the run it made from its file, whatever
+/// Of the records that name the run, `brought_in` is how many it made from its file, whatever
 /// became of them since. What it made besides, such as projects and clients, does not name it, is
 /// not counted and stays when it is undone. Corrections and splits made later name the run too and
 /// are not counted, nor is the export run that stands for time billed before.

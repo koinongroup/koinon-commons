@@ -3,9 +3,9 @@ use serde::{Deserialize, Serialize};
 
 /// One run that brought records in from a file. This component has no property of
 /// its own. The file is `File` and what it was recognised as is `FileFormat`, on the same
-/// entity. A record the run made names it in the Ankurah Commons' `Via`, under
-/// `generated_by`. The Ankurah Commons' `Closed` on a run says that it was undone, not that
-/// it has finished.
+/// entity. A record made from the file names the run in the Ankurah Commons' `Via`, under
+/// `generated_by`; a project or a client that the run made for such records does not. The Ankurah
+/// Commons' `Closed` on a run says that it was undone, not that it has finished.
 ///
 /// A run always carries `ImportProgress`, which says how far it has come. Do not count on the
 /// records of one without it.

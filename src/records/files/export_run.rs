@@ -8,11 +8,12 @@ use serde::{Deserialize, Serialize};
 /// that it has finished.
 ///
 /// A run that wrote a file always carries both `FileFormat` and `File`. A run with neither
-/// stands for records that were billed before they were brought here. Its `Span` runs from the
+/// stands for records that were billed before they were brought here. The import that brought
+/// them is the Ankurah Commons' `Via`, under `generated_by`. The `Span` of such a run goes from the
 /// first to the last of the days on which the records it was made for began, each day by the
 /// record's own `TimeZone`; the two ends are midnights by the clocks of whoever made the run. Not
 /// every record of those days was billed. Which were, and which was the last, `ExportedIn` says on
-/// each. The import that brought them is the Ankurah Commons' `Via`, under `generated_by`.
+/// each.
 #[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[component(mint = "export_run.evpack")]
 #[component(no_ffi)]
