@@ -5,10 +5,10 @@
 //! Scopes and scope membership likewise use the Commons' components.
 //!
 //! For a tool that records time, [`work`] holds worked time and the project it belongs to,
-//! [`billing`] what it is billed at and to whom, [`identity`] where that client receives email, and
-//! [`records`] what a record of any kind can say about itself, such as when it was and which file
-//! it came from or went to. In these, a space is a scope that someone owns, and a project is a
-//! scope within it.
+//! [`billing`] what it is billed at and to whom, [`identity`] where a principal or another party
+//! receives email, and [`records`] what a record of any kind can say about itself, such as when it
+//! was and which file it came from or went to. In these, a space is a scope that someone owns, and
+//! a project is a scope within it.
 //!
 //! Each component names its checked-in `.evpack` definitions. Ankurah installs them on first
 //! use, so applications need no model list or seeding step. Ankurah Stream carries
