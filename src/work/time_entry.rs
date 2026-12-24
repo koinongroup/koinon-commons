@@ -2,12 +2,13 @@ use ankurah::Component;
 use serde::{Deserialize, Serialize};
 
 /// A stretch of time that one principal spent on something. This component has no
-/// property of its own and marks its entity as a time entry.
+/// property of its own and marks its entity as a time entry. One that is also a `Template`
+/// is no time spent, but a saved entry that others are made like.
 ///
 /// Who spent the time is `PerformedBy`, when is `Span`, in which time zone is
 /// `TimeZone`, how the times came to be known is `Capture`, and the project or space
 /// it belongs to is the Ankurah Commons' `ScopeMember`, all on the same entity. What the
-/// work was is the Ankurah Commons' `Title`, with `Description` for anything longer; the
+/// work was is the Ankurah Commons' `Title`, with its `Description` for anything longer; the
 /// record it was spent on, in any application, is `About`; its tags are the Ankurah
 /// Commons' `Labels`.
 ///
