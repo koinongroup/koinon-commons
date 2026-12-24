@@ -56,6 +56,7 @@ async fn installs_each_component(engine: impl StorageEngine + 'static) -> Outcom
     installs_on_first_use::<File>(&node, "org.koinon.commons.records.file").await?;
     installs_on_first_use::<FileContent>(&node, "org.koinon.commons.records.file_content").await?;
     installs_on_first_use::<FileFormat>(&node, "org.koinon.commons.records.file_format").await?;
+    installs_on_first_use::<ImportProgress>(&node, "org.koinon.commons.records.import_progress").await?;
     installs_on_first_use::<ImportRun>(&node, "org.koinon.commons.records.import_run").await?;
     installs_on_first_use::<Color>(&node, "org.koinon.commons.records.color").await?;
     installs_on_first_use::<Template>(&node, "org.koinon.commons.records.template").await?;

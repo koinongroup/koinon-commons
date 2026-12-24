@@ -51,6 +51,7 @@ async fn a_run_its_file_and_what_it_wrote_read_back() -> Outcome {
         // No text in any encoding, since a file may be of any kind.
         let content = vec![0x00, 0xff, 0xfe, 0x0a];
         reads_back(&context, ImportRun {}).await?;
+        reads_back(&context, ImportProgress { stage: "coming_in".into(), brought_in: 15, planned: 40 }).await?;
         reads_back(&context, ExportRun {}).await?;
         reads_back(&context, ExportedIn { exported_in: Ref::new(entity(5)) }).await?;
         reads_back(&context, File { file: ContentRef::to(&content) }).await?;

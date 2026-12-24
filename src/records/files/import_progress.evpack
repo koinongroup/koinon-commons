@@ -1,0 +1,67 @@
+[RbdSsVM1hshMqCyC12WQyOy5Hd3F7lR3NhmO4TvssTw]
+nonce: e-bJVCSwxOnd6QPJWw5T_wez2h8r3d_8elnGqjmwfyc, timestamp: 2026-12-24T10:50:22.043Z
+lww: {
+    label: "org.koinon.commons.records.import_progress"
+    name: "ImportProgress"
+}
+member: system:model
+
+[uzy6pOUHoP-eNbHixRNLI3W2ebNbljascyQl18UPSAg]
+nonce: 0FrJ1vMmrhJX0m4qY6aUCzOXnWeDYO6QpTF-_5V10eM, timestamp: 2026-12-24T10:50:22.044Z
+lww: {
+    name: "stage"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.koinon.commons.records.import_progress
+    target_model: none
+}
+member: system:property
+
+[BvMwN5jteNsvvSb9OtLdo5HaQDdKFvN21JaOVJ2kVfk]
+nonce: 88xXaaO70qol6ZkP0OPYDfoWZ2YAaisApqY-L_5s-5o, timestamp: 2026-12-24T10:50:22.044Z
+lww: {
+    model: $org.koinon.commons.records.import_progress
+    property: $stage
+    optional: false
+}
+member: system:model-property
+
+[6Hs5FWRa1hFQ66KhXj21qR3vRr_FP4-WeOcmrwL3zvY]
+nonce: V1AJmKP4yWd8lUV9SJu4YnO_YERtS6N3r53uFI_QjUg, timestamp: 2026-12-24T10:50:22.044Z
+lww: {
+    name: "brought_in"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.koinon.commons.records.import_progress
+    target_model: none
+}
+member: system:property
+
+[xtYKYXmGOgruQovHUiXQjC-iZzH3KvyeGn5yVZr3IhU]
+nonce: p3hWzPkxgnvRR19qRx1GCSL6AAiuESeO20UcapQd8LA, timestamp: 2026-12-24T10:50:22.044Z
+lww: {
+    model: $org.koinon.commons.records.import_progress
+    property: $brought_in
+    optional: false
+}
+member: system:model-property
+
+[uS7yqOUsqUzqqByeiC4wpcBTLNq6ht6CVlM3KpVru6w]
+nonce: tFvFwV7k_TIixBkv90qVi94-wSrB0xMVSSLWVJ0CHDg, timestamp: 2026-12-24T10:50:22.044Z
+lww: {
+    name: "planned"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.koinon.commons.records.import_progress
+    target_model: none
+}
+member: system:property
+
+[sqouKS7VV3AUxVrGWsyNf7vx1X4X13iMaWGu_qQLiSg]
+nonce: CN6GVDxJGO2kLbxxVyI_izC8EM8y-HRqEvLh5HBKsxo, timestamp: 2026-12-24T10:50:22.044Z
+lww: {
+    model: $org.koinon.commons.records.import_progress
+    property: $planned
+    optional: false
+}
+member: system:model-property

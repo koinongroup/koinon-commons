@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use ankurah::View;
 use ankurah_commons::{property::ContentRef, records::Closed};
-use koinon_commons::records::{About, ExportRun, ExportedIn, File, FileContent, FileFormat, ImportRun};
+use koinon_commons::records::{About, ExportRun, ExportedIn, File, FileContent, FileFormat, ImportProgress, ImportRun};
 
 use crate::*;
 
@@ -34,6 +34,58 @@ async fn an_import_run_names_the_file_it_read_and_what_that_was_recognised_as() 
         let found = context.fetch::<(ImportRun, FileFormat, File, ScopeMember, Created)>(selection).await?;
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].2.to_model()?, file);
+        Ok(())
+    })
+    .await
+}
+
+/// Makes an import run that has brought in nothing yet of 40 records, and says which run it is.
+async fn began_an_import(context: &Context) -> Outcome<EntityId> {
+    let progress = ImportProgress { stage: "coming_in".into(), brought_in: 0, planned: 40 };
+    let (format, file) = (FileFormat { file_format: "timesheet_csv".into() }, File { file: ContentRef::to(FILE) });
+    let transaction = context.begin();
+    let run = transaction.create(&(ImportRun {}, progress, format, file, ScopeMember { scope: space() }, created())).await?.0.id();
+    transaction.commit().await?;
+    Ok(run)
+}
+
+#[tokio::test]
+async fn an_import_is_found_while_it_is_on_its_way_and_no_longer_once_it_is_in_place() -> Outcome {
+    on_each_engine(async |context| {
+        let run = began_an_import(&context).await?;
+        let on_their_way = async || {
+            let selection = ("stage != 'in_place' AND scope = ? AND by = ?", space(), worker());
+            let found = context.fetch::<(ImportRun, ImportProgress, FileFormat, File, ScopeMember, Created)>(selection).await;
+            found.map(|found| found.iter().map(|(run, ..)| run.id()).collect::<Vec<_>>())
+        };
+        assert_eq!(on_their_way().await?, [run]);
+
+        let transaction = context.begin();
+        let progress = transaction.get::<ImportProgress>(&run).await?;
+        progress.brought_in()?.set(&40)?;
+        progress.stage()?.set(&"in_place".into())?;
+        transaction.commit().await?;
+        assert!(on_their_way().await?.is_empty());
+        let finished = ImportProgress { stage: "in_place".into(), brought_in: 40, planned: 40 };
+        assert_eq!(context.get::<ImportProgress>(run).await?.to_model()?, finished);
+        Ok(())
+    })
+    .await
+}
+
+// One device keeps an import as it is while another, which does not know of that yet, still counts.
+#[tokio::test]
+async fn a_stage_and_the_counts_that_two_devices_write_at_once_both_stand() -> Outcome {
+    on_each_engine(async |context| {
+        let run = began_an_import(&context).await?;
+        let (counting, keeping) = (context.begin(), context.begin());
+        counting.get::<ImportProgress>(&run).await?.brought_in()?.set(&15)?;
+        keeping.get::<ImportProgress>(&run).await?.stage()?.set(&"in_place".into())?;
+        counting.commit().await?;
+        keeping.commit().await?;
+
+        let kept_in_part = ImportProgress { stage: "in_place".into(), brought_in: 15, planned: 40 };
+        assert_eq!(context.get::<ImportProgress>(run).await?.to_model()?, kept_in_part);
         Ok(())
     })
     .await
