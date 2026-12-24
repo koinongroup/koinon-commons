@@ -25,6 +25,7 @@ async fn what_work_is_billed_at_and_to_whom_reads_back() -> Outcome {
         reads_back(&context, AccountingName { accounting_name: None }).await?;
         reads_back(&context, Billable { billable: true }).await?;
         reads_back(&context, Billable { billable: false }).await?;
+        reads_back(&context, BillingDetails {}).await?;
         reads_back(&context, Client {}).await?;
         reads_back(&context, ForClient { client: Some(client()) }).await?;
         reads_back(&context, ForClient { client: None }).await?;

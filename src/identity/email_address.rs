@@ -1,8 +1,8 @@
 use ankurah::Component;
 use serde::{Deserialize, Serialize};
 
-/// An address at which the principal or party on this entity receives email. None while there is
-/// none.
+/// An address at which a principal or another party receives email: this record, or the one that
+/// it is `About`. None while there is none.
 #[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[component(mint = "email_address.evpack")]
 #[component(no_ffi)]

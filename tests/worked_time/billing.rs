@@ -1,9 +1,10 @@
-//! Whom a space bills, and at what price.
+//! Whom a space bills, what it knows of billing them, and at what price.
 
-use ankurah_commons::records::Title;
+use ankurah_commons::records::{Note, Title};
 use koinon_commons::{
-    billing::{AccountingName, ForClient, HourlyRate, PaymentTerms},
+    billing::{AccountingName, BillingDetails, ForClient, HourlyRate, PaymentTerms},
     identity::EmailAddress,
+    records::About,
     work::Project,
 };
 
@@ -20,25 +21,55 @@ async fn a_client_belongs_to_the_space_that_bills_it() -> Outcome {
     .await
 }
 
+// Each is made with the client or the project, also while nothing is known.
 #[tokio::test]
-async fn a_client_can_lose_its_name_in_the_books_its_address_and_its_terms() -> Outcome {
-    type OwnToTheClient = (Client, AccountingName, EmailAddress, PaymentTerms);
+async fn the_billing_details_of_a_client_and_of_a_project_are_found_by_what_they_are_about() -> Outcome {
     on_each_engine(async |context| {
+        let transaction = context.begin();
+        let client = (Client {}, Title { title: "A client".into() }, ScopeMember { scope: space() }, created());
+        let client = transaction.create(&client).await?.0.id();
+        let project = (Project {}, Scope {}, Title { title: "A project".into() }, created());
+        let project = transaction.create(&project).await?.0.id();
+        let mut made = Vec::new();
+        for billed in [client, project] {
+            let details = (BillingDetails {}, About { about: Some(billed) }, ScopeMember { scope: space() }, created());
+            made.push((billed, transaction.create(&details).await?.0.id()));
+        }
+        transaction.commit().await?;
+
+        for (billed, details) in made {
+            let selection = ("about = ? AND scope = ? AND by = ?", billed, space(), worker());
+            let found = context.fetch::<(BillingDetails, About, ScopeMember, Created)>(selection).await?;
+            assert_eq!(found.iter().map(|(found, ..)| found.id()).collect::<Vec<_>>(), [details]);
+        }
+        Ok(())
+    })
+    .await
+}
+
+#[tokio::test]
+async fn billing_details_can_lose_the_name_in_the_books_the_address_the_terms_and_the_note() -> Outcome {
+    type OfAClient = (BillingDetails, About, AccountingName, EmailAddress, PaymentTerms, Note);
+    on_each_engine(async |context| {
+        let about = About { about: Some(client().id()?) };
         let in_the_books = AccountingName { accounting_name: Some("Client 1".into()) };
         let address = EmailAddress { email_address: Some("accounts@example.com".into()) };
-        make(&context, (Client {}, in_the_books, address, PaymentTerms { payment_terms: Some(30) })).await?;
-        let with = "accounting_name = 'Client 1' AND email_address = 'accounts@example.com' AND payment_terms = 30";
-        let found = context.fetch::<OwnToTheClient>(with).await?;
+        let (terms, note) = (PaymentTerms { payment_terms: Some(30) }, Note { note: Some("One invoice a month".into()) });
+        make(&context, (BillingDetails {}, about, in_the_books, address, terms, note)).await?;
+        let with = "accounting_name = 'Client 1' AND email_address = 'accounts@example.com' AND payment_terms = 30 \
+                    AND note = 'One invoice a month'";
+        let found = context.fetch::<OfAClient>(with).await?;
         assert_eq!(found.len(), 1);
 
         let transaction = context.begin();
-        found[0].1.edit(&transaction)?.accounting_name()?.set(&None)?;
-        found[0].2.edit(&transaction)?.email_address()?.set(&None)?;
-        found[0].3.edit(&transaction)?.payment_terms()?.set(&None)?;
+        found[0].2.edit(&transaction)?.accounting_name()?.set(&None)?;
+        found[0].3.edit(&transaction)?.email_address()?.set(&None)?;
+        found[0].4.edit(&transaction)?.payment_terms()?.set(&None)?;
+        found[0].5.edit(&transaction)?.note()?.set(&None)?;
         transaction.commit().await?;
-        let without = "accounting_name IS NULL AND email_address IS NULL AND payment_terms IS NULL";
-        assert_eq!(context.fetch::<OwnToTheClient>(without).await?.len(), 1);
-        assert!(context.fetch::<OwnToTheClient>(with).await?.is_empty());
+        let without = "accounting_name IS NULL AND email_address IS NULL AND payment_terms IS NULL AND note IS NULL";
+        assert_eq!(context.fetch::<OfAClient>(without).await?.len(), 1);
+        assert!(context.fetch::<OfAClient>(with).await?.is_empty());
         Ok(())
     })
     .await

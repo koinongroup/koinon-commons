@@ -44,6 +44,7 @@ async fn installs_each_component(engine: impl StorageEngine + 'static) -> Outcom
 
     installs_on_first_use::<AccountingName>(&node, "org.koinon.commons.billing.accounting_name").await?;
     installs_on_first_use::<Billable>(&node, "org.koinon.commons.billing.billable").await?;
+    installs_on_first_use::<BillingDetails>(&node, "org.koinon.commons.billing.billing_details").await?;
     installs_on_first_use::<Client>(&node, "org.koinon.commons.billing.client").await?;
     installs_on_first_use::<ForClient>(&node, "org.koinon.commons.billing.for_client").await?;
     installs_on_first_use::<HourlyRate>(&node, "org.koinon.commons.billing.hourly_rate").await?;
