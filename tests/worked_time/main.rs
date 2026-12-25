@@ -19,7 +19,7 @@ use ankurah::{
 use ankurah_commons::{
     identity::Principal,
     property::Timestamp,
-    records::Created,
+    records::{Created, Ownership},
     scopes::{Scope, ScopeMember},
 };
 use ankurah_storage_sled::SledStorageEngine;
@@ -75,6 +75,11 @@ async fn make_entry(context: &Context, started: Timestamp, ended: Option<Timesta
     Ok(entry)
 }
 
+/// What a space and everything in it carries.
+fn owned() -> Ownership {
+    Ownership { owner: owner() }
+}
+
 fn created() -> Created {
     Created { created: at(0), by: worker() }
 }
@@ -93,7 +98,12 @@ fn worker() -> Ref<Principal> {
     Ref::new(entity(1))
 }
 
-/// The worker's own space.
+/// The principal for whom the worker works.
+fn owner() -> Ref<Principal> {
+    Ref::new(entity(8))
+}
+
+/// The owner's space.
 fn space() -> Ref<Scope> {
     Ref::new(entity(2))
 }

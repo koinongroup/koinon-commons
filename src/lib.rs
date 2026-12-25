@@ -7,8 +7,9 @@
 //! For a tool that records time, [`work`] holds worked time and the project it belongs to,
 //! [`billing`] what it is billed at and to whom, [`identity`] where a principal or another party
 //! receives email, and [`records`] what a record of any kind can say about itself, such as when it
-//! was and which file it came from or went to. In these, a space is a scope that someone owns, and
-//! a project is a scope within it.
+//! was and which file it came from or went to. In these, a space is a scope that carries
+//! [`scopes::Space`], and a project is a scope within it. A space names its owner in the Ankurah
+//! Commons' `Ownership`, and so does each project and each record in it.
 //!
 //! Each component names its checked-in `.evpack` definitions. Ankurah installs them on first
 //! use, so applications need no model list or seeding step. Ankurah Stream carries
@@ -28,5 +29,6 @@ pub mod records;
 pub mod registry;
 pub mod replies;
 pub mod requests;
+pub mod scopes;
 mod stored_forms;
 pub mod work;

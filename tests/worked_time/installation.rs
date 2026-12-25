@@ -9,7 +9,7 @@
 use std::{iter::once, path::Path};
 
 use ankurah::{BaseComponent, Component};
-use koinon_commons::{billing::*, identity::*, records::*, work::*};
+use koinon_commons::{billing::*, identity::*, records::*, scopes::*, work::*};
 
 use crate::*;
 
@@ -42,7 +42,7 @@ fn mints(folder: &Path) -> Outcome<usize> {
 /// How many components are minted in the namespaces that are tested here.
 fn minted() -> Outcome<usize> {
     let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
-    ["billing", "identity", "records", "work"].iter().map(|namespace| mints(&source.join(namespace))).sum()
+    ["billing", "identity", "records", "scopes", "work"].iter().map(|namespace| mints(&source.join(namespace))).sum()
 }
 
 async fn installs_each_component(engine: impl StorageEngine + 'static) -> Outcome {
@@ -74,6 +74,8 @@ async fn installs_each_component(engine: impl StorageEngine + 'static) -> Outcom
     installs_on_first_use::<Capture>(&node, "org.koinon.commons.records.capture").await?;
     installs_on_first_use::<Span>(&node, "org.koinon.commons.records.span").await?;
     installs_on_first_use::<TimeZone>(&node, "org.koinon.commons.records.time_zone").await?;
+
+    installs_on_first_use::<Space>(&node, "org.koinon.commons.scopes.space").await?;
 
     installs_on_first_use::<Project>(&node, "org.koinon.commons.work.project").await?;
     installs_on_first_use::<TimeEntry>(&node, "org.koinon.commons.work.time_entry").await?;
@@ -139,6 +141,7 @@ fn each_component_and_each_of_its_properties_keeps_the_id_it_was_minted_with() -
             ],
         ),
         (TimeZone::descriptor(), &["24F8gC3fEUEDmpMhakJYgLmPTx5KfgtXRbkB_mgSaQQ", "rG_6CTmmgh8MuLzNeP6R9xvjUXcZvS7L4iBYMVqOjDM"]),
+        (Space::descriptor(), &["dkSK1LVDPRSBjiweXQfd3X5jyswVFCwhkArl2_qfLsg"]),
         (Project::descriptor(), &["7Pj0UHunO9wAkK7gMxgsYhqUECaTLPlEnabJkUYZhsU"]),
         (TimeEntry::descriptor(), &["g34c1UCFYp2YICycuIYIbvBYI0ru5prh_at2CtB9m-s"]),
     ];

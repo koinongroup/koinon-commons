@@ -7,7 +7,9 @@ scopes, lifecycle records and response components come from the
 
 This crate also holds components for tools that record time: worked time and the project it
 belongs to, what it is billed at and to whom, and the files that records come from and go
-to. In these, a space is a scope that someone owns, and a project is a scope within it.
+to. In these, a space is a scope that carries `Space`, and a project is a scope within it.
+A space names its owner in the Ankurah Commons' `Ownership`, and so does each project and
+each record in it.
 
 An installed Pylon app is a station. Its entity carries `Station` together with an
 application `Principal` and `KeyOwnership`. A registration server is also an application
