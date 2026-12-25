@@ -8,11 +8,11 @@ use koinon_commons::records::{Replaces, Template};
 use crate::*;
 
 /// The components that every saved entry carries.
-type SavedEntry = (TimeEntry, Template, ScopeMember, Billable, FractionalPosition, Created);
+type SavedEntry = (TimeEntry, Template, ScopeMember, Ownership, Billable, FractionalPosition, Created);
 
 fn saved() -> SavedEntry {
     let (member, position) = (ScopeMember { scope: project() }, FractionalPosition { key: "V".into() });
-    (TimeEntry {}, Template {}, member, Billable { billable: false }, position, created())
+    (TimeEntry {}, Template {}, member, owned(), Billable { billable: false }, position, created())
 }
 
 /// The entries of the worker's time that `condition` holds for.
@@ -23,16 +23,17 @@ async fn time_worked(context: &Context, condition: &str) -> Outcome<Vec<EntityId
 }
 
 #[tokio::test]
-async fn a_time_entry_says_who_worked_when_on_what_and_whether_it_is_charged() -> Outcome {
+async fn a_time_entry_says_who_worked_when_on_what_whether_it_is_charged_and_whose_record_it_is() -> Outcome {
     on_each_engine(async |context| {
         make(&context, worked(at(0), Some(at(90)))).await?;
         let found = context.fetch::<WorkedEntry>((
             "performed_by = ? AND started = ? AND ended = ? AND time_zone = 'Pacific/Auckland' AND capture = 'timer' \
-             AND scope = ? AND billable = true AND created = ? AND by = ?",
+             AND scope = ? AND owner = ? AND billable = true AND created = ? AND by = ?",
             worker(),
             at(0).unix_millis(),
             at(90).unix_millis(),
             project(),
+            owner(),
             at(0).unix_millis(),
             worker(),
         ));
@@ -80,7 +81,7 @@ async fn a_correction_is_found_by_the_entry_it_replaces() -> Outcome {
 async fn a_saved_entry_says_what_a_new_one_starts_with_and_where_it_stands_in_its_list() -> Outcome {
     on_each_engine(async |context| {
         make(&context, saved()).await?;
-        let selection = ("scope = ? AND billable = false AND key = 'V' AND by = ?", project(), worker());
+        let selection = ("scope = ? AND owner = ? AND billable = false AND key = 'V' AND by = ?", project(), owner(), worker());
         assert_eq!(context.fetch::<SavedEntry>(selection).await?.len(), 1);
         Ok(())
     })

@@ -1,21 +1,23 @@
-//! Projects among other scopes, and the colour a person gives one.
+//! Spaces and the projects in them, and the colour a person gives a project.
 
 use ankurah::View;
 use ankurah_commons::records::Title;
-use koinon_commons::{records::Color, work::Project};
+use koinon_commons::{records::Color, scopes::Space, work::Project};
 
 use crate::*;
 
 #[tokio::test]
-async fn a_project_is_a_scope_that_a_query_tells_from_a_space() -> Outcome {
+async fn a_query_tells_a_space_from_a_project_though_both_are_scopes_with_an_owner() -> Outcome {
     on_each_engine(async |context| {
-        make(&context, (Scope {}, Title { title: "A space".into() }, created())).await?;
-        make(&context, (Project {}, Scope {}, Title { title: "A project".into() }, created())).await?;
-        assert_eq!(context.fetch::<(Scope, Title)>("true").await?.len(), 2, "both are scopes");
+        make(&context, (Space {}, Scope {}, Title { title: "A space".into() }, owned(), created())).await?;
+        make(&context, (Project {}, Scope {}, Title { title: "A project".into() }, owned(), created())).await?;
+        assert_eq!(context.fetch::<(Scope, Ownership)>(("owner = ?", owner())).await?.len(), 2, "both have an owner");
 
-        let projects = context.fetch::<(Project, Scope, Title, Created)>(("by = ?", worker())).await?;
-        let titles = projects.iter().map(|(_, _, title, _)| title.title()).collect::<Result<Vec<_>, _>>()?;
-        assert_eq!(titles, ["A project"]);
+        let of_the_owner = ("owner = ? AND by = ?", owner(), worker());
+        let spaces = context.fetch::<(Space, Scope, Title, Ownership, Created)>(of_the_owner).await?;
+        assert_eq!(spaces.iter().map(|(_, _, title, ..)| title.title()).collect::<Result<Vec<_>, _>>()?, ["A space"]);
+        let projects = context.fetch::<(Project, Scope, Title, Ownership, Created)>(of_the_owner).await?;
+        assert_eq!(projects.iter().map(|(_, _, title, ..)| title.title()).collect::<Result<Vec<_>, _>>()?, ["A project"]);
         Ok(())
     })
     .await

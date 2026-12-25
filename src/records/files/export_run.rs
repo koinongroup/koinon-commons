@@ -6,7 +6,9 @@ use serde::{Deserialize, Serialize};
 /// covered is `Span`, on the same entity. A run with a `Span` carries the `TimeZone` too by whose
 /// clocks its days were cut, since without it the first and the last of them can only be guessed.
 /// The bytes of the file are `FileContent`, on a record that is `About` the run. The Ankurah
-/// Commons' `Closed` on a run says that it was undone, not that it has finished.
+/// Commons' `ScopeMember` names the space whose records it wrote, and its `Ownership` the owner of
+/// that space, whose record the run is. The Ankurah Commons' `Closed` on a run says that it was
+/// undone, not that it has finished.
 ///
 /// A run that wrote a file always carries both `FileFormat` and `File`. A run with neither
 /// stands for records that were billed before they were brought here. The import that brought

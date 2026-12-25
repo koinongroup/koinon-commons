@@ -19,7 +19,7 @@ use ankurah::{
 use ankurah_commons::{
     identity::Principal,
     property::Timestamp,
-    records::Created,
+    records::{Created, Ownership},
     scopes::{Scope, ScopeMember},
 };
 use ankurah_storage_sled::SledStorageEngine;
@@ -51,7 +51,7 @@ async fn make<C: Components>(context: &Context, components: C) -> Outcome {
 }
 
 /// The components that every entry of worked time carries.
-type WorkedEntry = (TimeEntry, PerformedBy, Span, TimeZone, Capture, ScopeMember, Billable, Created);
+type WorkedEntry = (TimeEntry, PerformedBy, Span, TimeZone, Capture, ScopeMember, Ownership, Billable, Created);
 
 /// The worker's time on the project from `started`, which runs while it has no end.
 fn worked(started: Timestamp, ended: Option<Timestamp>) -> WorkedEntry {
@@ -62,6 +62,7 @@ fn worked(started: Timestamp, ended: Option<Timestamp>) -> WorkedEntry {
         TimeZone { time_zone: "Pacific/Auckland".into() },
         Capture { capture: "timer".into() },
         ScopeMember { scope: project() },
+        owned(),
         Billable { billable: true },
         created(),
     )
@@ -73,6 +74,11 @@ async fn make_entry(context: &Context, started: Timestamp, ended: Option<Timesta
     let entry = transaction.create(&worked(started, ended)).await?.0.id();
     transaction.commit().await?;
     Ok(entry)
+}
+
+/// What a space and everything in it carries.
+fn owned() -> Ownership {
+    Ownership { owner: owner() }
 }
 
 fn created() -> Created {
@@ -93,7 +99,12 @@ fn worker() -> Ref<Principal> {
     Ref::new(entity(1))
 }
 
-/// The worker's own space.
+/// The principal for whom the worker works.
+fn owner() -> Ref<Principal> {
+    Ref::new(entity(8))
+}
+
+/// The owner's space.
 fn space() -> Ref<Scope> {
     Ref::new(entity(2))
 }

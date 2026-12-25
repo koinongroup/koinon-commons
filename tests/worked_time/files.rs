@@ -18,8 +18,8 @@ async fn exported(context: &Context) -> Outcome<EntityId> {
     let (file, member) = (File { file: ContentRef::to(FILE) }, ScopeMember { scope: space() });
     let content = FileContent { file_content: FILE.to_vec() };
     let transaction = context.begin();
-    let run = transaction.create(&(ExportRun {}, format, file.clone(), member.clone(), created())).await?.0.id();
-    transaction.create(&(content, file, About { about: Some(run) }, member, created())).await?;
+    let run = transaction.create(&(ExportRun {}, format, file.clone(), member.clone(), owned(), created())).await?.0.id();
+    transaction.create(&(content, file, About { about: Some(run) }, member, owned(), created())).await?;
     transaction.commit().await?;
     Ok(run)
 }
@@ -29,7 +29,8 @@ async fn began_an_import(context: &Context) -> Outcome<EntityId> {
     let progress = ImportProgress { stage: "coming_in".into(), brought_in: 0, planned: 40 };
     let (format, file) = (FileFormat { file_format: "timesheet_csv".into() }, File { file: ContentRef::to(FILE) });
     let transaction = context.begin();
-    let run = transaction.create(&(ImportRun {}, progress, format, file, ScopeMember { scope: space() }, created())).await?.0.id();
+    let member = ScopeMember { scope: space() };
+    let run = transaction.create(&(ImportRun {}, progress, format, file, member, owned(), created())).await?.0.id();
     transaction.commit().await?;
     Ok(run)
 }
@@ -38,8 +39,8 @@ async fn began_an_import(context: &Context) -> Outcome<EntityId> {
 async fn an_import_run_names_the_file_it_read_and_what_that_was_recognised_as() -> Outcome {
     on_each_engine(async |context| {
         let run = began_an_import(&context).await?;
-        let selection = ("file_format = 'timesheet_csv' AND scope = ? AND by = ?", space(), worker());
-        let found = context.fetch::<(ImportRun, ImportProgress, FileFormat, File, ScopeMember, Created)>(selection).await?;
+        let selection = ("file_format = 'timesheet_csv' AND scope = ? AND owner = ? AND by = ?", space(), owner(), worker());
+        let found = context.fetch::<(ImportRun, ImportProgress, FileFormat, File, ScopeMember, Ownership, Created)>(selection).await?;
         let [(import, _, _, file, ..)] = found.as_slice() else { panic!("one run, not {}", found.len()) };
         assert_eq!((import.id(), file.file()?), (run, ContentRef::to(FILE)));
         Ok(())
@@ -95,8 +96,8 @@ async fn a_stage_and_the_counts_that_two_devices_write_at_once_both_stand() -> O
 async fn the_content_of_a_file_is_found_by_its_run_and_comes_with_no_query_for_runs() -> Outcome {
     on_each_engine(async |context| {
         let run = exported(&context).await?;
-        let selection = ("about = ? AND scope = ? AND by = ?", run, space(), worker());
-        let found = context.fetch::<(FileContent, File, About, ScopeMember, Created)>(selection).await?;
+        let selection = ("about = ? AND scope = ? AND owner = ? AND by = ?", run, space(), owner(), worker());
+        let found = context.fetch::<(FileContent, File, About, ScopeMember, Ownership, Created)>(selection).await?;
         let [(content, file, ..)] = found.as_slice() else { panic!("one content, not {}", found.len()) };
         assert_eq!(content.file_content()?, FILE);
         assert_eq!(ContentRef::to(&content.file_content()?), file.file()?);
@@ -141,10 +142,11 @@ async fn an_export_run_that_wrote_no_file_is_found_beside_one_that_did() -> Outc
         let wrote_a_file = exported(&context).await?;
         let transaction = context.begin();
         let span = Span { started: at(-60), ended: Some(at(0)) };
-        let wrote_none = transaction.create(&(ExportRun {}, span, ScopeMember { scope: space() }, created())).await?.0.id();
+        let wrote_none = transaction.create(&(ExportRun {}, span, ScopeMember { scope: space() }, owned(), created())).await?.0.id();
         transaction.commit().await?;
 
-        let runs = context.fetch::<(ExportRun, ScopeMember, Created)>(("scope = ? AND by = ?", space(), worker())).await?;
+        let of_the_space = ("scope = ? AND owner = ? AND by = ?", space(), owner(), worker());
+        let runs = context.fetch::<(ExportRun, ScopeMember, Ownership, Created)>(of_the_space).await?;
         assert_eq!(runs.iter().map(|(run, ..)| run.id()).collect::<BTreeSet<_>>(), [wrote_a_file, wrote_none].into());
         let with_a_file = context.fetch::<(ExportRun, FileFormat, File)>("true").await?;
         assert_eq!(with_a_file.iter().map(|(run, ..)| run.id()).collect::<Vec<_>>(), [wrote_a_file]);

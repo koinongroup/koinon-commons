@@ -5,7 +5,7 @@ use std::fmt::Debug;
 
 use ankurah::{Component, Mutable, View};
 use ankurah_commons::property::ContentRef;
-use koinon_commons::{billing::*, identity::*, records::*, work::*};
+use koinon_commons::{billing::*, identity::*, records::*, scopes::*, work::*};
 
 use crate::*;
 
@@ -84,10 +84,11 @@ async fn what_a_record_says_of_its_times_its_marks_and_what_it_points_at_reads_b
 }
 
 #[tokio::test]
-async fn a_time_entry_and_a_project_read_back() -> Outcome {
+async fn a_time_entry_a_project_and_a_space_read_back() -> Outcome {
     on_each_engine(async |context| {
         reads_back(&context, TimeEntry {}).await?;
-        reads_back(&context, Project {}).await
+        reads_back(&context, Project {}).await?;
+        reads_back(&context, Space {}).await
     })
     .await
 }

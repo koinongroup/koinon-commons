@@ -8,7 +8,8 @@ use serde::{Deserialize, Serialize};
 ///
 /// On the same entity, each when it applies and each said of the record that `About` names:
 /// `AccountingName`; and of a client `EmailAddress`, `PaymentTerms` and the Ankurah Commons'
-/// `Note`.
+/// `Note`. Said of the details themselves are the Ankurah Commons' `ScopeMember`, which names the
+/// space, and its `Ownership`, which names the owner of that space.
 #[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[component(mint = "billing_details.evpack")]
 #[component(no_ffi)]

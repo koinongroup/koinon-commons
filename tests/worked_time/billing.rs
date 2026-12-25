@@ -13,9 +13,9 @@ use crate::*;
 #[tokio::test]
 async fn a_client_belongs_to_the_space_that_bills_it() -> Outcome {
     on_each_engine(async |context| {
-        make(&context, (Client {}, Title { title: "A client".into() }, ScopeMember { scope: space() }, created())).await?;
-        let selection = ("title = 'A client' AND scope = ? AND by = ?", space(), worker());
-        assert_eq!(context.fetch::<(Client, Title, ScopeMember, Created)>(selection).await?.len(), 1);
+        make(&context, (Client {}, Title { title: "A client".into() }, ScopeMember { scope: space() }, owned(), created())).await?;
+        let selection = ("title = 'A client' AND scope = ? AND owner = ? AND by = ?", space(), owner(), worker());
+        assert_eq!(context.fetch::<(Client, Title, ScopeMember, Ownership, Created)>(selection).await?.len(), 1);
         Ok(())
     })
     .await
@@ -26,20 +26,20 @@ async fn a_client_belongs_to_the_space_that_bills_it() -> Outcome {
 async fn the_billing_details_of_a_client_and_of_a_project_are_found_by_what_they_are_about() -> Outcome {
     on_each_engine(async |context| {
         let transaction = context.begin();
-        let client = (Client {}, Title { title: "A client".into() }, ScopeMember { scope: space() }, created());
+        let client = (Client {}, Title { title: "A client".into() }, ScopeMember { scope: space() }, owned(), created());
         let client = transaction.create(&client).await?.0.id();
-        let project = (Project {}, Scope {}, Title { title: "A project".into() }, created());
+        let project = (Project {}, Scope {}, Title { title: "A project".into() }, owned(), created());
         let project = transaction.create(&project).await?.0.id();
         let mut made = Vec::new();
         for billed in [client, project] {
-            let details = (BillingDetails {}, About { about: Some(billed) }, ScopeMember { scope: space() }, created());
+            let details = (BillingDetails {}, About { about: Some(billed) }, ScopeMember { scope: space() }, owned(), created());
             made.push((billed, transaction.create(&details).await?.0.id()));
         }
         transaction.commit().await?;
 
         for (billed, details) in made {
-            let selection = ("about = ? AND scope = ? AND by = ?", billed, space(), worker());
-            let found = context.fetch::<(BillingDetails, About, ScopeMember, Created)>(selection).await?;
+            let selection = ("about = ? AND scope = ? AND owner = ? AND by = ?", billed, space(), owner(), worker());
+            let found = context.fetch::<(BillingDetails, About, ScopeMember, Ownership, Created)>(selection).await?;
             assert_eq!(found.iter().map(|(found, ..)| found.id()).collect::<Vec<_>>(), [details]);
         }
         Ok(())
@@ -79,7 +79,7 @@ async fn billing_details_can_lose_the_name_in_the_books_the_address_the_terms_an
 async fn a_project_is_found_by_the_client_it_is_for_and_not_once_it_is_for_none() -> Outcome {
     on_each_engine(async |context| {
         let title = Title { title: "A project".into() };
-        make(&context, (Project {}, Scope {}, title, created(), ForClient { client: Some(client()) })).await?;
+        make(&context, (Project {}, Scope {}, title, owned(), created(), ForClient { client: Some(client()) })).await?;
         let for_the_client = async || context.fetch::<(Project, ForClient)>(("client = ?", client())).await;
         let found = for_the_client().await?;
         assert_eq!(found.len(), 1);
@@ -99,11 +99,11 @@ async fn a_rate_prices_an_hour_of_a_scopes_work_from_a_moment_on() -> Outcome {
     on_each_engine(async |context| {
         // `XTS` is the code that ISO 4217 keeps for tests.
         let price = HourlyRate { amount: 100, currency: "XTS".into() };
-        make(&context, (price, created(), Span { started: at(0), ended: None }, ScopeMember { scope: project() })).await?;
+        make(&context, (price, created(), Span { started: at(0), ended: None }, ScopeMember { scope: project() }, owned())).await?;
         let holding_at = async |minutes: i64| {
-            let selection = "amount = 100 AND currency = 'XTS' AND started <= ? AND ended IS NULL AND scope = ? AND by = ?";
-            let selection = (selection, at(minutes).unix_millis(), project(), worker());
-            context.fetch::<(HourlyRate, Created, Span, ScopeMember)>(selection).await.map(|found| found.len())
+            let selection = "amount = 100 AND currency = 'XTS' AND started <= ? AND ended IS NULL AND scope = ? AND owner = ? AND by = ?";
+            let selection = (selection, at(minutes).unix_millis(), project(), owner(), worker());
+            context.fetch::<(HourlyRate, Created, Span, ScopeMember, Ownership)>(selection).await.map(|found| found.len())
         };
         assert_eq!((holding_at(-1).await?, holding_at(0).await?, holding_at(60).await?), (0, 1, 1));
         Ok(())
