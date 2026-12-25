@@ -1,0 +1,23 @@
+[JjcfKOrCp5B5epWlct69RKZ6qvlSdsMZ_JoNvqziADM]
+nonce: _1RvwwXyLcLJgT3SefMY-zmi54ZQo2r_XZRd9pTyJs0, timestamp: 2026-12-24T08:09:01.367Z
+lww: { label: "org.koinon.commons.records.capture", name: "Capture" }, member: system:model
+
+[PnHB4-QJJ3gu6Ol43gVWjdnzrRnjuXXyqpmXOlAzpPc]
+nonce: LOjG0hgl6krndHgnNw5bfVmZa2M-c13FKeZeLDxxNa4, timestamp: 2026-12-24T08:09:01.367Z
+lww: {
+    name: "capture"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.koinon.commons.records.capture
+    target_model: none
+}
+member: system:property
+
+[RNl2rqy1iEDiudEArYXa9Iu1A3Bug33Ar3Q53XtsKcc]
+nonce: ycUgAHp3YjQGVvyy80MwkGyUjfpzR_YfPpIEU0BO_2I, timestamp: 2026-12-24T08:09:01.368Z
+lww: {
+    model: $org.koinon.commons.records.capture
+    property: $capture
+    optional: false
+}
+member: system:model-property

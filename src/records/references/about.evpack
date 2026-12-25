@@ -1,0 +1,23 @@
+[tI2NW77Qf4wTOfK-HIwOP9pgCgzzTTtGmf495NVYeYI]
+nonce: qZV4av7yzW106lMtM-YSmGt_0nb7yVBEpakab8UjJ1Y, timestamp: 2026-12-24T08:09:01.294Z
+lww: { label: "org.koinon.commons.records.about", name: "About" }, member: system:model
+
+[x3MbJ34Coe6Gj1DF5BsnC9fxr2zX1i6QiZ8YBXab8vw]
+nonce: 1RJy-fhiRNsZ12IBunoYu1C03J8FT78nB7MU6hsinQk, timestamp: 2026-12-24T08:09:01.294Z
+lww: {
+    name: "about"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.koinon.commons.records.about
+    target_model: none
+}
+member: system:property
+
+[sYN2h9kfO8F7ekB-qHSjrxxGGmF53cB7W2DzjIPJDkc]
+nonce: t6UFuBy0r07Tx-ejpk8lGJ8WJ6ULKmq1Kspql92szMs, timestamp: 2026-12-24T08:09:01.294Z
+lww: {
+    model: $org.koinon.commons.records.about
+    property: $about
+    optional: true
+}
+member: system:model-property

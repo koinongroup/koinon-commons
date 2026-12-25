@@ -1,0 +1,23 @@
+[Lt6FkieDjxu_HkDdpt-lzdpc3QRl_rkmjLF9ognvbiI]
+nonce: BRRL2wMhWhrfMKdQImOOYYSGEwBEAwzOC1DDe6yvIIQ, timestamp: 2026-12-24T08:09:01.266Z
+lww: { label: "org.koinon.commons.records.color", name: "Color" }, member: system:model
+
+[UAuYTdwmghoTpgvZxi_jddUoWHZWDiYNdrOG5OpCUEs]
+nonce: SexP1EeNlTPFJ9N8jd6WqCxdt2YRvA6iWzelSw2jjt4, timestamp: 2026-12-24T08:09:01.266Z
+lww: {
+    name: "color"
+    backend: "lww"
+    value_type: "string"
+    minted_for: $org.koinon.commons.records.color
+    target_model: none
+}
+member: system:property
+
+[RNyVtrmuZsr50bh8V6wBBPQZTWj9uEe2JTMksvGT620]
+nonce: PaqSmqZJVnUHVLU5jgJujeS8X4bLhNrP4n9E-GJu3jQ, timestamp: 2026-12-24T08:09:01.267Z
+lww: {
+    model: $org.koinon.commons.records.color
+    property: $color
+    optional: true
+}
+member: system:model-property

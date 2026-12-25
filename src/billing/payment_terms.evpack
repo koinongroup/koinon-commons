@@ -1,0 +1,27 @@
+[hgv6T4SqH5b63hTPy51vwdvp2L1Jhypq6lqnYpbYRCs]
+nonce: OyOs5sXsfmpi8Rjwc7Hx13Q23bMWQDU3R72OXW_goU8, timestamp: 2026-12-24T08:09:01.137Z
+lww: {
+    label: "org.koinon.commons.billing.payment_terms"
+    name: "PaymentTerms"
+}
+member: system:model
+
+[7TtzMYn-yOA1wPcX6LOIDDQnpiog21VjTYYTe8Wy0tY]
+nonce: 1A85v2VrVu-HjiDcBb7A0HaUVjo9anxBuwv6DFDU-Bk, timestamp: 2026-12-24T08:09:01.137Z
+lww: {
+    name: "payment_terms"
+    backend: "lww"
+    value_type: "i64"
+    minted_for: $org.koinon.commons.billing.payment_terms
+    target_model: none
+}
+member: system:property
+
+[q-MjrQTgAAJ6vDnecI1q_RGIsXfMVRlk5_N5Q-qhXpk]
+nonce: kGb3acJSJ7N4ovqwyiY-7RFVuaSDPdKx3SFbtQe1yZI, timestamp: 2026-12-24T08:09:01.137Z
+lww: {
+    model: $org.koinon.commons.billing.payment_terms
+    property: $payment_terms
+    optional: true
+}
+member: system:model-property

@@ -1,0 +1,23 @@
+[ptSdwUwZ3TKZkXwkmwyNTL_eDTjxnjQB_wLrXkmaqMU]
+nonce: IiaCXvSvLN9Q5dLjriuG-FBzza-Som76ulAbRtRACj4, timestamp: 2026-12-24T08:09:01.167Z
+lww: { label: "org.koinon.commons.records.exported_in", name: "ExportedIn" }, member: system:model
+
+[7No08GWStpofEc011tDhVMBxeK9RxyGfjU8G6EQ9idk]
+nonce: _YRUF-jMpy9wGdxYGVDCGcmMeyGFgjjOnI4IGDwf3D4, timestamp: 2026-12-24T08:09:01.167Z
+lww: {
+    name: "exported_in"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.koinon.commons.records.exported_in
+    target_model: none
+}
+member: system:property
+
+[dKgSs9327jJQGaKvrF_lwT8NDgdOt-vXZUoGTJSMcXU]
+nonce: vZvjzIl_jo6pi-xyFMTBpccMy7JdGaRdyHm123gkGyw, timestamp: 2026-12-24T08:09:01.167Z
+lww: {
+    model: $org.koinon.commons.records.exported_in
+    property: $exported_in
+    optional: false
+}
+member: system:model-property

@@ -5,6 +5,10 @@ jobs, registration, and direct pairing. General principals, key ownership, grant
 scopes, lifecycle records and response components come from the
 [Ankurah Commons](https://github.com/ankurah/commons).
 
+This crate also holds components for tools that record time: worked time and the project it
+belongs to, what it is billed at and to whom, and the files that records come from and go
+to. In these, a space is a scope that someone owns, and a project is a scope within it.
+
 An installed Pylon app is a station. Its entity carries `Station` together with an
 application `Principal` and `KeyOwnership`. A registration server is also an application
 principal; its authority is recorded in shared `Grant` entities. Closing a grant is an

@@ -1,0 +1,23 @@
+[ZmGSnAw_9gtrFZxGai1iFqw3I_fco2A-OyEULt5XHs4]
+nonce: jFU4B2fy-vteaOVjb9Jhx9HJYkBFvUHr_jspUWgKKcw, timestamp: 2026-12-24T08:09:01.052Z
+lww: { label: "org.koinon.commons.billing.for_client", name: "ForClient" }, member: system:model
+
+[j_DStMwOYb3w9HLlYjK_dYX4PiZZuU8jEK63YPFYf0s]
+nonce: 7PG4Svuv91HIyDVCOmqyRcppjvCNz68WBWBhMK54isg, timestamp: 2026-12-24T08:09:01.052Z
+lww: {
+    name: "client"
+    backend: "lww"
+    value_type: "entityid"
+    minted_for: $org.koinon.commons.billing.for_client
+    target_model: none
+}
+member: system:property
+
+[Dp1OW9HN73UZJj6-qJhatWFVaGUAWd3zL1DYAbk9Occ]
+nonce: 5u-BWl8DP4src1DQaZX9VvlIYA8LzRZCMnhvD70wUgs, timestamp: 2026-12-24T08:09:01.052Z
+lww: {
+    model: $org.koinon.commons.billing.for_client
+    property: $client
+    optional: true
+}
+member: system:model-property
