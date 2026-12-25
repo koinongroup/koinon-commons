@@ -51,7 +51,7 @@ async fn make<C: Components>(context: &Context, components: C) -> Outcome {
 }
 
 /// The components that every entry of worked time carries.
-type WorkedEntry = (TimeEntry, PerformedBy, Span, TimeZone, Capture, ScopeMember, Billable, Created);
+type WorkedEntry = (TimeEntry, PerformedBy, Span, TimeZone, Capture, ScopeMember, Ownership, Billable, Created);
 
 /// The worker's time on the project from `started`, which runs while it has no end.
 fn worked(started: Timestamp, ended: Option<Timestamp>) -> WorkedEntry {
@@ -62,6 +62,7 @@ fn worked(started: Timestamp, ended: Option<Timestamp>) -> WorkedEntry {
         TimeZone { time_zone: "Pacific/Auckland".into() },
         Capture { capture: "timer".into() },
         ScopeMember { scope: project() },
+        owned(),
         Billable { billable: true },
         created(),
     )

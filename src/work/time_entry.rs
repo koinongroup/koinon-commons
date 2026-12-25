@@ -6,11 +6,12 @@ use serde::{Deserialize, Serialize};
 /// is no time spent, but a saved entry that others are made like.
 ///
 /// Who spent the time is `PerformedBy`, when is `Span`, in which time zone is
-/// `TimeZone`, how the times came to be known is `Capture`, and the project or space
-/// it belongs to is the Ankurah Commons' `ScopeMember`, all on the same entity. What the
-/// work was is the Ankurah Commons' `Title`, with its `Description` for anything longer; the
-/// record it was spent on, in any application, is `About`; its tags are the Ankurah
-/// Commons' `Labels`.
+/// `TimeZone`, how the times came to be known is `Capture`, the project or space
+/// it belongs to is the Ankurah Commons' `ScopeMember`, and whose record it is, the owner
+/// of that project or space, is the Ankurah Commons' `Ownership`, all on the same entity.
+/// What the work was is the Ankurah Commons' `Title`, with its `Description` for anything
+/// longer; the record it was spent on, in any application, is `About`; its tags are the
+/// Ankurah Commons' `Labels`.
 ///
 /// Each end of its span is written once: the start as the entry is made, and the end when the
 /// time is over. A different start or end is a new entry that carries `Replaces`.
